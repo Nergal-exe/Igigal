@@ -17,6 +17,22 @@ Each module is its own addon folder and can be turned on or off in the AddOn lis
 | `Igigal_Finder` | Target finder: type a few letters, mark the mob (one click), direction arrow, minimap path |
 | `Igigal_Inventory` | Bags, bank, mail and alts: where each reagent is, in the profession window and tooltips |
 
+## Screenshots
+
+Rendered in the WoW UI Simulator with sample data.
+
+**Profession profit:** cost, unit sale price and net profit for every recipe, from your auction addon's prices.
+
+![Profession profit](docs/crafting.png)
+
+**Fishing:** catches, hit rate, gold per hour and the value of everything you fished up.
+
+![Fishing session](docs/fishing.png)
+
+**Need / Greed:** who rolled what on each item, and who won.
+
+![Roll tracker](docs/rolls.png)
+
 ## Install
 
 Copy the six `Igigal*` folders into `World of Warcraft\_forever_\Interface\AddOns\`.

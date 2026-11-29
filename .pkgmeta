@@ -15,6 +15,7 @@ ignore:
   - CHANGELOG.md
   - .github
   - .gitattributes
+  - docs
 
 manual-changelog:
   filename: CHANGELOG.md
