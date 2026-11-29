@@ -46,3 +46,4 @@ jobs:
           name: Igigal-package
           path: .release/*.zip
           if-no-files-found: warn
+          include-hidden-files: true # .release noktayla başlıyor; yoksa zip saklanmaz
