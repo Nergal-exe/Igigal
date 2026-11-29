@@ -1,0 +1,24 @@
+# Depoya SADECE Igigal girer. Bu klasördeki diğer her şey (başkalarının eklentileri:
+# RareScanner, TomTom, ForeverQuestSort, ForeverDungeonJournal, Need, hels; eski zip/rar,
+# PDF kılavuz, simülatör kısayolu) yereldir ve paylaşılmaz.
+/*
+!/.gitignore
+!/.gitattributes
+!/.pkgmeta
+!/README.md
+!/CHANGELOG.md
+!/LICENSE
+!/.github/
+!/Igigal/
+!/Igigal_Crafting/
+!/Igigal_Finder/
+!/Igigal_Fishing/
+!/Igigal_Inventory/
+!/Igigal_Rolls/
+
+# Simülatör testleri ve geçici dosyalar
+tests/
+*.bak
+*.tmp
+Thumbs.db
+.DS_Store

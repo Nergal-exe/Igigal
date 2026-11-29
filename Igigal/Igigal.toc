@@ -1,0 +1,27 @@
+## Interface: 16001
+## Title: |cffffcc33Igigal|r
+## Notes: Igigal (Sumerian: "the wise, the great eye") - fishing profit, Need/Greed roll tracker, profession profit analyzer and target finder. Read-only, automates nothing. /igi
+## Notes-deDE: Angel-Gewinn, Bedarf/Gier-Würfelliste, Berufs-Gewinnanalyse und Zielsucher. Liest nur, automatisiert nichts. /fal
+## Notes-frFR: Profit de pêche, suivi Besoin/Cupidité, analyse de rentabilité des métiers et chercheur de cible. Lecture seule. /fal
+## Notes-ruRU: Доход от рыбалки, учёт бросков Нужно/Не откажусь, анализ прибыли профессий и поиск цели. Только чтение. /fal
+## Notes-zhCN: 钓鱼收益、需求/贪婪掷骰记录、专业利润分析和目标查找。只读取，不做任何自动操作。/fal
+## Author: Sarware
+## Version: 3.3.4
+## IconTexture: Interface\Icons\Spell_Holy_MindVision
+## SavedVariables: IgigalDB, FishAndLootDB
+## SavedVariablesPerCharacter: IgigalCharDB, FishAndLootCharDB
+## Category: Igigal
+## OptionalDeps: Auctionator, TradeSkillMaster, Auc-Advanced, AuctionMaster
+
+Core.lua
+Locale.lua
+Locale_enUS.lua
+Locale_deDE.lua
+Locale_frFR.lua
+Locale_ruRU.lua
+Locale_zhCN.lua
+Widgets.lua
+Price.lua
+UI_Main.lua
+UI_Settings.lua
+Minimap.lua

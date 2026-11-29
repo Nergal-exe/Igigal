@@ -1,0 +1,21 @@
+# BigWigsMods/packager ayarı: 6 klasörün hepsi tek zip'e girer, kök dosyalar girmez.
+# GitHub'a "v3.3.4" gibi bir etiket gönderilince paket kurulur ve CurseForge'a yüklenir.
+package-as: Igigal
+
+move-folders:
+  Igigal/Igigal: Igigal
+  Igigal/Igigal_Crafting: Igigal_Crafting
+  Igigal/Igigal_Finder: Igigal_Finder
+  Igigal/Igigal_Fishing: Igigal_Fishing
+  Igigal/Igigal_Inventory: Igigal_Inventory
+  Igigal/Igigal_Rolls: Igigal_Rolls
+
+ignore:
+  - README.md
+  - CHANGELOG.md
+  - .github
+  - .gitattributes
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

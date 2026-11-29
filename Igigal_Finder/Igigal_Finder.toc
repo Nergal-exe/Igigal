@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: |cffffcc33Igigal|r Hedef Bulucu
+## Notes: Target finder: mark, direction arrow and sound alert by first letters; skips the dead.
+## Author: Sarware
+## Version: 3.3.4
+## IconTexture: Interface\TargetingFrame\UI-RaidTargetingIcon_2
+## Dependencies: Igigal
+## OptionalDeps: QuestieDB
+## Group: Igigal
+## Category: Igigal
+
+Finder.lua
+UI_Finder.lua

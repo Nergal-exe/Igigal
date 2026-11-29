@@ -1,0 +1,9 @@
+<Bindings>
+	<Binding name="IGIGAL_TOGGLE" header="IGIGAL" category="ADDONS">
+		Igigal.UI:Toggle()
+	</Binding>
+	<Binding name="CLICK IgigalTargetButton:LeftButton" category="ADDONS" />
+	<Binding name="IGIGAL_TRACKER" category="ADDONS">
+		if Igigal.RollTracker then Igigal.RollTracker:ForceShow() end
+	</Binding>
+</Bindings>
