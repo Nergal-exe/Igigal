@@ -8,6 +8,7 @@
 ## OptionalDeps: QuestieDB
 ## Group: Igigal
 ## Category: Igigal
+## X-Curse-Project-ID: 1835905
 
 Finder.lua
 UI_Finder.lua

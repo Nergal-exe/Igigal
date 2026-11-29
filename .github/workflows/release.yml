@@ -1,0 +1,48 @@
+# Yeni sürüm: "v3.3.5" gibi bir etiket gönderilince 6 klasör tek zip yapılır,
+# GitHub'da sürüm sayfası açılır ve (CF_API_KEY gizli anahtarı varsa) CurseForge'a yüklenir.
+# Elle çalıştırma (Actions > Run workflow): sadece zip'i kurar, hiçbir yere yüklemez (deneme için).
+name: Package and release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Paketleyici sürüm bilgisini kökteki TOC'tan okur; çekirdeğin TOC'u köke kopyalanır.
+      # (Sadece bu çalışmada; paketleme sırasında Igigal/Igigal.toc ile aynı dosya olur.)
+      - name: Root TOC for the packager
+        run: cp Igigal/Igigal.toc Igigal.toc
+
+      - name: Package (dry run, no upload)
+        if: github.event_name == 'workflow_dispatch'
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d -g forever
+
+      - name: Package and upload
+        if: github.event_name == 'push'
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -g forever
+
+      - name: Keep the zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: Igigal-package
+          path: .release/*.zip
+          if-no-files-found: warn

@@ -11,6 +11,7 @@
 ## SavedVariables: IgigalDB, FishAndLootDB
 ## SavedVariablesPerCharacter: IgigalCharDB, FishAndLootCharDB
 ## Category: Igigal
+## X-Curse-Project-ID: 1835905
 ## OptionalDeps: Auctionator, TradeSkillMaster, Auc-Advanced, AuctionMaster
 
 Core.lua

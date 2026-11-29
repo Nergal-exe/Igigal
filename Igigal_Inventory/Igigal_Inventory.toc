@@ -7,6 +7,7 @@
 ## Dependencies: Igigal
 ## Group: Igigal
 ## Category: Igigal
+## X-Curse-Project-ID: 1835905
 
 Inventory.lua
 UI_Inventory.lua
