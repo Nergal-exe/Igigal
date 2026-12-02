@@ -1062,10 +1062,12 @@ local function updateTrack()
     showNav(t, onScreenAngle, L["ekranda"])
   elseif unit then
     -- Seçili ama isim plakası yok: yön bilinemez, sadece uzaklık tahmini.
-    local d = estimateDistance(unit)
+    -- Uzaklık ölçülemediyse uydurma bir sayı (varsayılan 35 yarda) gösterme.
+    local d, known = estimateDistance(unit)
+    if not known then d = nil end
     local why = call(UnitIsFriend, "player", unit) and L["plaka yok (Shift+V)"] or L["uzakta"]
     setArrow(nil, why)
-    showNav(t, nil, distText(d, true) .. "  ·  " .. why)
+    showNav(t, nil, (d and (distText(d, true) .. "  ·  ") or "") .. why)
     setInfo(d, true, nil, dz)
   else
     setArrow(nil, L["görüş dışında"])
