@@ -292,6 +292,8 @@ Igigal.AddLocale("de", {
   ["aynı seviyede"] = "gleiche Höhe",
   ["konum bilinmiyor"] = "Position unbekannt",
   ["ölü"] = "tot",
+  ["bütün doğma noktalarına bakıldı; en yakından yeniden başlanıyor."] = "alle Spawnpunkte geprüft; beginne wieder beim nächsten.",
+  ["burada yok; sıradaki doğma noktası gösteriliyor."] = "nicht hier; zeige den nächsten Spawnpunkt.",
   ["buralarda"] = "hier in der Nähe",
   ["doğma noktası (tahmini)"] = "Spawnpunkt (geschätzt)",
   ["en yakın doğma noktası"] = "nächster Spawnpunkt",

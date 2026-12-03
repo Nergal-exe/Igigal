@@ -193,9 +193,25 @@ local function findOpen(itemID, test)
   end
 end
 
+-- İsimler farklı kaynaklardan farklı biçimde gelebilir (renk kodu, sunucu eki, büyük/küçük harf,
+-- boşluk; sohbetteki "Sen" yerine gerçek isim). Karşılaştırma bu farkları yok sayar ki aynı kişi
+-- listede iki kez görünmesin.
+local function nameKey(name)
+  local plain = F.PlainName(name) or name
+  if type(plain) ~= "string" then return nil end
+  return (F.Lower(plain):gsub("%s+", ""))
+end
+
 local function findPlayer(drop, name, isSelf)
+  local me = F.MyName()
+  isSelf = isSelf or (me and nameKey(name) == nameKey(me)) or name == L["Sen"]
+  local key = nameKey(name)
   for _, p in ipairs(drop.players) do
-    if p.name == name or (isSelf and p.isSelf) then return p end
+    if (key and nameKey(p.name) == key) or (isSelf and p.isSelf) then
+      -- Yer tutucu "Sen" yerine gerçek isim geldiyse onu yaz.
+      if p.name == L["Sen"] and name ~= L["Sen"] then p.name = name end
+      return p
+    end
   end
   local p = { name = name, kind = R.WAITING, class = classOf(name), isSelf = isSelf or (name == F.MyName()) or nil }
   table.insert(drop.players, p)

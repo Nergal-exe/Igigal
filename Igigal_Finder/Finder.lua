@@ -859,7 +859,12 @@ QDB.worldOf = worldOf
 -- Oyuncuya en yakın doğma noktası: { map, x, y, exact = false, db = true, d } veya nil.
 -- wantD verilirse (hedef görünüyor ve uzaklığı ölçüldü): uzaklığı buna en yakın doğma noktası.
 -- Mob dolaşabildiği için bu yine de bir tahmindir; görünürde olmayan hedefte en yakın nokta seçilir.
-function QDB.Nearest(id, wantD)
+function QDB.SpotKey(map, x, y)
+  return map .. ":" .. math.floor(x * 1000 + 0.5) .. ":" .. math.floor(y * 1000 + 0.5)
+end
+
+-- skip: { [SpotKey] = true } gezilmiş (mob orada çıkmamış) noktalar, atlanır.
+function QDB.Nearest(id, wantD, skip)
   local spots = QDB.Spawns(id)
   if #spots == 0 then return nil end
   local pmap = call(C_Map.GetBestMapForUnit, "player")
@@ -877,14 +882,14 @@ function QDB.Nearest(id, wantD)
       local mw, mh = mapYards(pmap)
       if mw then d = math.sqrt(((s.x - px) * mw) ^ 2 + ((s.y - py) * mh) ^ 2) end
     end
-    if d then
+    if d and not (skip and skip[QDB.SpotKey(s.map, s.x, s.y)]) then
       local score = wantD and math.abs(d - wantD) or d
       if not best or score < best.score then best = { s = s, d = d, score = score } end
     end
   end
   if not best then return nil end
   best, bestD = best.s, best.d
-  return { map = best.map, x = best.x, y = best.y, exact = false, db = true, d = bestD }
+  return { map = best.map, x = best.x, y = best.y, exact = false, db = true, d = bestD, total = #spots }
 end
 
 -- Ad dizini: ilk aramada parça parça kurulur (oyunu dondurmamak için).
@@ -1032,11 +1037,29 @@ local function updateTrack()
   end
 
   -- Plakadan konum yoksa: Questie veritabanındaki en yakın doğma noktası (2 sn'de bir).
+  -- Doğma noktasına varıldı ama mob görünmüyor: o nokta "gezildi", sıradaki en yakın noktaya geç.
+  -- Hepsi gezilince baştan başlanır (mob yeniden doğmuş olabilir).
+  if t.npcID and t.pos and t.pos.db and not unit then
+    local _, here = relTo(t.pos)
+    if here and here < 15 then
+      t.visited = t.visited or {}
+      t.visited[QDB.SpotKey(t.pos.map, t.pos.x, t.pos.y)] = true
+      local n = 0
+      for _ in pairs(t.visited) do n = n + 1 end
+      if n >= (t.pos.total or #QDB.Spawns(t.npcID)) then
+        t.visited = {}
+        F.Print(L["bütün doğma noktalarına bakıldı; en yakından yeniden başlanıyor."])
+      else
+        F.Print(L["burada yok; sıradaki doğma noktası gösteriliyor."])
+      end
+      t.dbAt = 0
+    end
+  end
   if t.npcID and (not t.pos or t.pos.db) and F.Now() - (t.dbAt or 0) > (unit and 1 or 2) then
     t.dbAt = F.Now()
     local wantD, known
     if unit then wantD, known = estimateDistance(unit) end
-    t.pos = QDB.Nearest(t.npcID, known and wantD or nil) or t.pos
+    t.pos = QDB.Nearest(t.npcID, known and wantD or nil, (not unit) and t.visited or nil) or t.pos
     if t.pos then t.pos.seen = unit ~= nil end
   end
 
@@ -1046,7 +1069,12 @@ local function updateTrack()
     if d then
       local txt = distText(d, not t.pos.exact)
       if d < 4 and not t.pos.exact and not onScreenAngle then txt = L["buralarda"] end
-      if t.pos.db then txt = txt .. "  ·  |cffaaaaaa" .. (t.pos.seen and L["doğma noktası (tahmini)"] or L["en yakın doğma noktası"]) .. "|r" end
+      if t.pos.db then
+        local seenN = 0
+        for _ in pairs(t.visited or {}) do seenN = seenN + 1 end
+        local of = (t.pos.total and t.pos.total > 1 and not t.pos.seen) and ("  " .. (seenN + 1) .. "/" .. t.pos.total) or ""
+        txt = txt .. "  ·  |cffaaaaaa" .. (t.pos.seen and L["doğma noktası (tahmini)"] or L["en yakın doğma noktası"]) .. of .. "|r"
+      end
       setArrow(a, distText(d, not t.pos.exact))
       showNav(t, a, txt .. ((dz and math.abs(dz) >= 3) and ("  ·  " .. (dz > 0 and L["yukarıda"] or L["aşağıda"])) or ""))
       setInfo(d, not t.pos.exact, t.pos, dz)
@@ -1142,7 +1170,8 @@ function FD:Refresh()
     local new = not self.track or self.track.guid ~= best.guid
     local pos = (not new and self.track.pos) or best.pos or nil
     self.track = { guid = best.guid, name = best.name, kind = best.kind, player = best.player, pos = pos,
-      npcID = best.npcID or QDB.NpcID(best.guid), dbAt = not new and self.track.dbAt or nil }
+      npcID = best.npcID or QDB.NpcID(best.guid), dbAt = not new and self.track.dbAt or nil,
+      visited = not new and self.track.visited or nil }
     if new then alert(best) end
     if best.kind == "unit" or best.kind == "db" then
       setMacro(macroFor(best.name))

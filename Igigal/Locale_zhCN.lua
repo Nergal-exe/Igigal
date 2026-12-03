@@ -292,6 +292,8 @@ Igigal.AddLocale("zh", {
   ["aynı seviyede"] = "同一高度",
   ["konum bilinmiyor"] = "位置未知",
   ["ölü"] = "死亡",
+  ["bütün doğma noktalarına bakıldı; en yakından yeniden başlanıyor."] = "所有刷新点都已查看；从最近的重新开始。",
+  ["burada yok; sıradaki doğma noktası gösteriliyor."] = "不在这里；显示下一个刷新点。",
   ["buralarda"] = "就在附近",
   ["doğma noktası (tahmini)"] = "刷新点（估计）",
   ["en yakın doğma noktası"] = "最近的刷新点",

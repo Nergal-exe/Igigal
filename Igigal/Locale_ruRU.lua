@@ -292,6 +292,8 @@ Igigal.AddLocale("ru", {
   ["aynı seviyede"] = "на одном уровне",
   ["konum bilinmiyor"] = "позиция неизвестна",
   ["ölü"] = "мёртв",
+  ["bütün doğma noktalarına bakıldı; en yakından yeniden başlanıyor."] = "все точки появления проверены; начинаем снова с ближайшей.",
+  ["burada yok; sıradaki doğma noktası gösteriliyor."] = "здесь нет; показана следующая точка появления.",
   ["buralarda"] = "где-то здесь",
   ["doğma noktası (tahmini)"] = "точка появления (оценка)",
   ["en yakın doğma noktası"] = "ближайшая точка появления",
