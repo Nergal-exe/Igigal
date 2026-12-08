@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: |cffffcc33Igigal|r KeySpell
-## Notes: A keyboard on screen: drag a spell, item, macro or mount onto a key to bind it. Right-click a key to clear it.
+## Notes: An on-screen keyboard that shows every key binding; drag spells, items, macros and mounts onto keys, move or swap them, with Shift/Ctrl/Alt layers, a numpad and 17 keyboard layouts.
 ## Author: Sarware
 ## Version: 3.3.5
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
@@ -10,4 +10,5 @@
 ## X-Curse-Project-ID: 1835905
 
 KeySpell.lua
+Layouts.lua
 UI_KeySpell.lua

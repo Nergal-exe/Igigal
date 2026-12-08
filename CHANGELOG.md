@@ -1,7 +1,7 @@
 # Igigal
 
 ## Unreleased
-- New module **Igigal_KeySpell**: a keyboard in the new Keys tab; drag a spell, item, macro or mount onto a key to bind it, right-click to clear, with Shift / Ctrl / Alt layers (`/igitus`).
+- New module **Igigal_KeySpell** (`/igitus`): an on-screen keyboard with a numpad and mouse buttons that shows every key binding by icon and name. Drag spells, items, macros and mounts onto keys; click to move or swap; right-click to clear; Shift / Ctrl / Alt layers; an Unbound panel; 17 keyboard layouts with calibration; real key presses flash on screen; Bartender4 / ElvUI, stance and pet bars recognised.
 
 ## 3.3.5
 - Target finder: when you reach a spawn point and the mob is not there, the arrow moves on to the next nearest spawn point ("2/20"); after all of them it starts again.

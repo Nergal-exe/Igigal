@@ -18,7 +18,7 @@ Each module is its own addon folder and can be turned on or off in the AddOn lis
 | `Igigal_Crafting` | Profession profit: cost vs. auction price, multi-yield recipes, shopping plan |
 | `Igigal_Finder` | Target finder: type a few letters, mark the mob (one click), direction arrow, minimap path |
 | `Igigal_Inventory` | Bags, bank, mail and alts: where each reagent is, in the profession window and tooltips |
-| `Igigal_KeySpell` | A keyboard on screen: drag a spell, item, macro or mount onto a key to bind it |
+| `Igigal_KeySpell` | An on-screen keyboard showing every binding; drag, move and swap bindings, with layers, a numpad and 17 keyboard layouts |
 
 ## Features
 
@@ -66,11 +66,19 @@ Stop logging in to every alt to find your reagents.
 - The crafting **Plan** counts reagents from all your characters.
 
 ### Key binding (KeySpell)
-Bind your spells by dragging them onto a keyboard.
-- The **Keys** tab shows a keyboard with every key's current binding as an icon.
-- Pick up a spell from the spellbook (P), an item from your bags, a macro or a mount, and drop it on a key. Right-click a key to clear it.
-- Buttons above the keyboard switch to Shift, Ctrl, Alt, Ctrl+Shift and Alt+Shift keys. Mouse buttons 3-5 and the mouse wheel are on the keyboard too.
-- Bindings are saved in the game's own key bindings, exactly like the game's Key Bindings window. The game does not allow changes during combat.
+See every key binding at a glance and change it with the mouse.
+- `/igitus` (or the **Keys** tab) opens a keyboard that looks like your real one, with a numpad and the mouse buttons. Every key shows the icon and name of the spell, macro or item bound to it.
+- **Colours:** green = spell, macro or item; yellow = a game command (move forward, open map…); grey = an empty action bar slot; a "?" = a spell this character does not know (an account-wide binding from another character); gold frame = the key you picked up; blue = a locked Shift/Ctrl/Alt; pink = the key being calibrated.
+- **Bind:** drag a spell from the spellbook (P), an item from your bags, a macro or a mount onto a key.
+- **Move or swap:** click a bound key, then click an empty key to move it or a bound key to swap the two. **Right-click** clears a key or cancels the pick.
+- **Layers:** hold Shift / Ctrl / Alt, or click the Shift / Ctrl / Alt keys on screen to lock them. The key labels show the layer (`S1` = Shift+1, `CA4` = Ctrl+Alt+4).
+- **Unbound:** lists the spells in your spellbook that have no key; click an icon, then a key.
+- **Keyboard layouts:** Türkçe Q (default), Türkçe F, English US/UK, Deutsch, Schweiz, Français, Belgique, Español, Italiano, Português, Svenska/Suomi, Dansk, Norsk, Čeština, Dvorak, Colemak. **Calibrate** teaches a key the layout gets wrong: click it on screen, then press it on your keyboard.
+- Pressing a real key makes its on-screen key flash, so you see which is which.
+- Recognises the buttons of Bartender4, ElvUI and other LibActionButton bars, stance bars and pet bars.
+- **Quick Keybind** opens the game's own quick keybind mode. `/igitus numpad` hides the numpad, `/igitus kontrol` lists the numpad bindings in chat.
+- Saved in the game's own key bindings, exactly like the game's Key Bindings window. In combat the window darkens ("In combat - paused") and nothing can be changed.
+- Rank warning: WoW binds a spell by name, so a key uses the highest rank you have; for a fixed rank, bind an action bar button instead.
 
 ### Core
 - Six languages: English, Turkish, German, French, Russian and Chinese, switchable in the settings. A bundled font shows Turkish letters correctly.
@@ -93,7 +101,7 @@ Rendered in the WoW UI Simulator with sample data.
 
 ![Roll tracker](docs/rolls.png)
 
-**Key binding:** drag spells onto the keyboard.
+**Key binding:** every key shows what it does; drag spells onto keys.
 
 ![Key binding](docs/keys.png)
 
@@ -112,7 +120,7 @@ Optional:
 | `/igi` | Open the main window (also `/igigal`) |
 | `/bul <name>` | Search for a mob, NPC or player; `/bul` alone stops; `/bul test` shows diagnostics |
 | `/igienv` | Recount your bags |
-| `/igitus` | Open the key binding keyboard (also `/igikeys`) |
+| `/igitus` | Open the key binding keyboard (also `/igikeys`); `/igitus numpad`, `/igitus kontrol` |
 
 ## Safe to use
 
@@ -126,7 +134,7 @@ Igigal, oyun oynarken sorduğun soruları cevaplar: *Balıkçılık saatte ne ka
 - **Need / Greed:** her eşyada kim ne attı, zar sayıları, kazanan; zindan başına kayıt ve canlı zar penceresi.
 - **Meslek kârı:** bütün mesleklerin tarifleri; maliyet, AH birim fiyatı, net kâr ve %; AH'de gördüğün fiyatla aynı fiyat; tek tıkla AH fiyatlarını yenileme; üret mi al mı; malzeme araması; üretim planı ve alışveriş listesi.
 - **Hedef bulucu:** ilk birkaç harfle arama; tek tıkla hedef al ve işaretle (ölüyü almaz); sesli ve yazılı uyarı; izleme listesi; yön oku, uzaklık, koordinat ve mini haritada noktalı yol; görünmeyen mob için Questie'deki en yakın doğma noktası. Savaşta durur, düşman oyuncu aramaz, savaş alanı ve arenada kapalıdır.
-- **Tuş atama (KeySpell):** ekrandaki klavyeye büyü, eşya, makro veya bineği sürükleyip bırakarak tuş ata; sağ tıkla boşalt; Shift / Ctrl / Alt'lı tuşlar.
+- **Tuş atama (KeySpell):** gerçek klavyene benzeyen bir klavyede her tuşun ne yaptığı ikon ve adla görünür; sürükle-bırakla ata, tıklayarak taşı veya yer değiştir, sağ tıkla kaldır; Shift / Ctrl / Alt katmanları, numpad, 17 klavye düzeni (varsayılan Türkçe Q) ve kalibrasyon.
 - **Envanter:** bütün karakterlerinin çanta, banka, posta ve hesap bankası; meslek penceresinin yanında "Malzemeler nerede?" paneli (bankadan al, alt karakterden getir, eksik); eşya ipucunda kimde kaç tane.
 
 Sadece okur; hiçbir şeyi otomatik yapmaz. Ayrıntılı Türkçe açıklama: [Igigal/README.md](Igigal/README.md).
