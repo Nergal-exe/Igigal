@@ -8,6 +8,7 @@ move-folders:
   Igigal/Igigal_Finder: Igigal_Finder
   Igigal/Igigal_Fishing: Igigal_Fishing
   Igigal/Igigal_Inventory: Igigal_Inventory
+  Igigal/Igigal_KeySpell: Igigal_KeySpell
   Igigal/Igigal_Rolls: Igigal_Rolls
 
 ignore:

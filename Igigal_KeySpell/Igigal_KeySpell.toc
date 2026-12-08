@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: |cffffcc33Igigal|r KeySpell
+## Notes: A keyboard on screen: drag a spell, item, macro or mount onto a key to bind it. Right-click a key to clear it.
+## Author: Sarware
+## Version: 3.3.5
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+## Dependencies: Igigal
+## Group: Igigal
+## Category: Igigal
+## X-Curse-Project-ID: 1835905
+
+KeySpell.lua
+UI_KeySpell.lua

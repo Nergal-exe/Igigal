@@ -1,5 +1,8 @@
 # Igigal
 
+## Unreleased
+- New module **Igigal_KeySpell**: a keyboard in the new Keys tab; drag a spell, item, macro or mount onto a key to bind it, right-click to clear, with Shift / Ctrl / Alt layers (`/igitus`).
+
 ## 3.3.5
 - Target finder: when you reach a spawn point and the mob is not there, the arrow moves on to the next nearest spawn point ("2/20"); after all of them it starts again.
 - Target finder: no made-up distance when it cannot be measured.

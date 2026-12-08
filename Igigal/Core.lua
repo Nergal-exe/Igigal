@@ -403,6 +403,7 @@ F.MODULES = {
   { addon = "Igigal_Crafting", key = "Craft", title = "Meslekler" },
   { addon = "Igigal_Finder", key = "Finder", title = "Hedef bulucu" },
   { addon = "Igigal_Inventory", key = "Inventory", title = "Envanter (çanta / banka / alt karakter)" },
+  { addon = "Igigal_KeySpell", key = "KeySpell", title = "Tuş atama (klavye)" },
 }
 
 local function addonApi(name)

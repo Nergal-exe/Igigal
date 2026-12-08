@@ -18,6 +18,7 @@ Each module is its own addon folder and can be turned on or off in the AddOn lis
 | `Igigal_Crafting` | Profession profit: cost vs. auction price, multi-yield recipes, shopping plan |
 | `Igigal_Finder` | Target finder: type a few letters, mark the mob (one click), direction arrow, minimap path |
 | `Igigal_Inventory` | Bags, bank, mail and alts: where each reagent is, in the profession window and tooltips |
+| `Igigal_KeySpell` | A keyboard on screen: drag a spell, item, macro or mount onto a key to bind it |
 
 ## Features
 
@@ -64,6 +65,13 @@ Stop logging in to every alt to find your reagents.
 - Item tooltips show who has how many: "You: Bags 1 · Bank 2 / Alt: Bags 1".
 - The crafting **Plan** counts reagents from all your characters.
 
+### Key binding (KeySpell)
+Bind your spells by dragging them onto a keyboard.
+- The **Keys** tab shows a keyboard with every key's current binding as an icon.
+- Pick up a spell from the spellbook (P), an item from your bags, a macro or a mount, and drop it on a key. Right-click a key to clear it.
+- Buttons above the keyboard switch to Shift, Ctrl, Alt, Ctrl+Shift and Alt+Shift keys. Mouse buttons 3-5 and the mouse wheel are on the keyboard too.
+- Bindings are saved in the game's own key bindings, exactly like the game's Key Bindings window. The game does not allow changes during combat.
+
 ### Core
 - Six languages: English, Turkish, German, French, Russian and Chinese, switchable in the settings. A bundled font shows Turkish letters correctly.
 - Minimap button, key bindings, movable windows.
@@ -85,6 +93,10 @@ Rendered in the WoW UI Simulator with sample data.
 
 ![Roll tracker](docs/rolls.png)
 
+**Key binding:** drag spells onto the keyboard.
+
+![Key binding](docs/keys.png)
+
 ## Install
 
 Install it from CurseForge, or copy the six `Igigal*` folders into `World of Warcraft\_forever_\Interface\AddOns\`.
@@ -100,6 +112,7 @@ Optional:
 | `/igi` | Open the main window (also `/igigal`) |
 | `/bul <name>` | Search for a mob, NPC or player; `/bul` alone stops; `/bul test` shows diagnostics |
 | `/igienv` | Recount your bags |
+| `/igitus` | Open the key binding keyboard (also `/igikeys`) |
 
 ## Safe to use
 
@@ -113,6 +126,7 @@ Igigal, oyun oynarken sorduğun soruları cevaplar: *Balıkçılık saatte ne ka
 - **Need / Greed:** her eşyada kim ne attı, zar sayıları, kazanan; zindan başına kayıt ve canlı zar penceresi.
 - **Meslek kârı:** bütün mesleklerin tarifleri; maliyet, AH birim fiyatı, net kâr ve %; AH'de gördüğün fiyatla aynı fiyat; tek tıkla AH fiyatlarını yenileme; üret mi al mı; malzeme araması; üretim planı ve alışveriş listesi.
 - **Hedef bulucu:** ilk birkaç harfle arama; tek tıkla hedef al ve işaretle (ölüyü almaz); sesli ve yazılı uyarı; izleme listesi; yön oku, uzaklık, koordinat ve mini haritada noktalı yol; görünmeyen mob için Questie'deki en yakın doğma noktası. Savaşta durur, düşman oyuncu aramaz, savaş alanı ve arenada kapalıdır.
+- **Tuş atama (KeySpell):** ekrandaki klavyeye büyü, eşya, makro veya bineği sürükleyip bırakarak tuş ata; sağ tıkla boşalt; Shift / Ctrl / Alt'lı tuşlar.
 - **Envanter:** bütün karakterlerinin çanta, banka, posta ve hesap bankası; meslek penceresinin yanında "Malzemeler nerede?" paneli (bankadan al, alt karakterden getir, eksik); eşya ipucunda kimde kaç tane.
 
 Sadece okur; hiçbir şeyi otomatik yapmaz. Ayrıntılı Türkçe açıklama: [Igigal/README.md](Igigal/README.md).

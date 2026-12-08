@@ -11,7 +11,7 @@ UI.CONTENT_W = UI.WIDTH - 18 -- sekme içeriğinin genişliği
 
 -- Modüller sekmelerini buraya ekler: build(content) bir kez, refresh(content) her yenilemede.
 -- title: çeviri anahtarı (gösterirken çevrilir).
-local TAB_ORDER = { fish = 10, history = 20, rolls = 30, craft = 40, finder = 50, settings = 90 }
+local TAB_ORDER = { fish = 10, history = 20, rolls = 30, craft = 40, finder = 50, keys = 60, settings = 90 }
 function UI:AddTab(key, title, build, refresh)
   self.tabs[key] = { key = key, title = title, build = build, refresh = refresh }
   self.order[#self.order + 1] = key
