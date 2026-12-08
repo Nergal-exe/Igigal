@@ -196,18 +196,45 @@ end
 -- İsimler farklı kaynaklardan farklı biçimde gelebilir (renk kodu, sunucu eki, büyük/küçük harf,
 -- boşluk; sohbetteki "Sen" yerine gerçek isim). Karşılaştırma bu farkları yok sayar ki aynı kişi
 -- listede iki kez görünmesin.
-local function nameKey(name)
+-- Aksanlı harfler (é, ö, ñ...) sade harfe: "Nérgal" ile "Nergal" aynı kişi.
+local FOLD = {
+  ["à"] = "a", ["á"] = "a", ["â"] = "a", ["ã"] = "a", ["ä"] = "a", ["å"] = "a", ["æ"] = "ae", ["ç"] = "c",
+  ["è"] = "e", ["é"] = "e", ["ê"] = "e", ["ë"] = "e", ["ì"] = "i", ["í"] = "i", ["î"] = "i", ["ï"] = "i", ["ı"] = "i",
+  ["ð"] = "d", ["ñ"] = "n", ["ò"] = "o", ["ó"] = "o", ["ô"] = "o", ["õ"] = "o", ["ö"] = "o", ["ø"] = "o",
+  ["ù"] = "u", ["ú"] = "u", ["û"] = "u", ["ü"] = "u", ["ý"] = "y", ["ÿ"] = "y", ["ş"] = "s", ["ğ"] = "g", ["ß"] = "ss",
+}
+local function fold(s)
+  for from, to in pairs(FOLD) do
+    if s:find(from, 1, true) then s = s:gsub(from, to) end
+  end
+  return s
+end
+
+-- Tam isim anahtarı ve ilk kelime anahtarı. WoW Forever bazı yerlerde karakterin soyadını da
+-- verir ("Nérgal Erra"), bazı yerlerde sadece adını ("Nérgal"); ikisi aynı kişidir.
+local function nameKeys(name)
   local plain = F.PlainName(name) or name
   if type(plain) ~= "string" then return nil end
-  return (F.Lower(plain):gsub("%s+", ""))
+  local low = fold(F.Lower(plain))
+  local first = low:match("^%s*(%S+)") or low
+  local single = not low:match("%S%s+%S")
+  return (low:gsub("%s+", "")), first, single
+end
+
+-- İki isim aynı kişi mi? Tam eşit, ya da biri tek kelime ve ilk kelimeleri aynı.
+local function sameName(a, b)
+  local ka, fa, sa = nameKeys(a)
+  local kb, fb, sb = nameKeys(b)
+  if not ka or not kb then return false end
+  if ka == kb then return true end
+  return fa == fb and (sa or sb)
 end
 
 local function findPlayer(drop, name, isSelf)
   local me = F.MyName()
-  isSelf = isSelf or (me and nameKey(name) == nameKey(me)) or name == L["Sen"]
-  local key = nameKey(name)
+  isSelf = isSelf or (me and sameName(name, me)) or name == L["Sen"]
   for _, p in ipairs(drop.players) do
-    if (key and nameKey(p.name) == key) or (isSelf and p.isSelf) then
+    if sameName(p.name, name) or (isSelf and p.isSelf) then
       -- Yer tutucu "Sen" yerine gerçek isim geldiyse onu yaz.
       if p.name == L["Sen"] and name ~= L["Sen"] then p.name = name end
       return p
