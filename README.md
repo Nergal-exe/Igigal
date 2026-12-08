@@ -70,9 +70,10 @@ Stop logging in to every alt to find your reagents.
 A glow on the gatherable object nearest to you, so herbs and ore are easy to spot.
 - Switch each type on or off: herbs and flowers, ore veins, chests and treasure, rogue footlockers, quest objects, corpses with loot left, skinnable corpses, fishing pools and other objects.
 - **Quest items** keep the game's own loot sparkle on. A graphics preset turns it off; Igigal turns it back on.
-- A **marker above the object**: an icon for its type in a coloured ring and an arrow pointing down (or the arrow only, or none).
-- Five styles (glints, halo, pulse, beacon, all in one) or no glow at all (marker only), a colour per type, size and brightness, and a live preview in the **Sparkles** tab.
+- A **marker above the object**: an icon for its type in a coloured ring with an arrow pointing down, two arrows flowing down, a single arrow, or none.
+- Six styles (glints, halo, pulse, beacon, glow, all in one) or no glow at all (marker only), a colour per type, size and brightness, and a live preview in the **Sparkles** tab.
 - A grey sparkle means you can't use it right now (skill too low or too far). Herbs, ore and skinning can be limited to characters that have the profession.
+- How far to look: all around, in front of you or straight ahead, and the distance.
 - Optional: the object's name, a sound when a herb, ore or chest is found, hide in combat.
 - **Self-cast protection:** while the game's interact target has picked a player or NPC, spells cast without a target could land on it, so Igigal pauses the interact target in combat and next to living units, and turns it back on after you walk a few yards. Vendors and bankers are left alone.
 - How it works: the game's interact key system picks one nearby object (within about 15 yards); Igigal reads its type from the cursor icon and name and draws the sparkle where its nameplate is. The game settings it changes are put back when you log out or switch the module off.

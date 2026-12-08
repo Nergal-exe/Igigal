@@ -400,10 +400,13 @@ function W.Cycle(parent, label, key, options, desc, width)
   f.button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
   f.button:SetPoint("TOPRIGHT", 0, -2)
   function f:Refresh()
+    -- Kayıtlı değer seçeneklerde yoksa (eski kayıt / ilk açılış) ilk seçenek gösterilir.
     local cur = F.Get(key)
+    local text = options[1] and options[1][2] or ""
     for _, o in ipairs(options) do
-      if o[1] == cur then self.button.label:SetText(o[2]) end
+      if o[1] == cur then text = o[2] end
     end
+    self.button.label:SetText(text)
   end
   f:Refresh()
   return f

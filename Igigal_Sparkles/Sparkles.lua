@@ -46,9 +46,25 @@ SP.STYLES = {
   { id = "halo", name = "Hale" },
   { id = "pulse", name = "Nabız" },
   { id = "beacon", name = "Işık sütunu" },
+  { id = "glow", name = "Işıma" },
   { id = "combo", name = "Hepsi bir arada" },
   { id = "none", name = "Yok (sadece işaret)" },
 }
+
+-- Ayarların varsayılanları. Modül kendi varsayılanlarını getirir; çekirdek (Igigal) eski bir
+-- sürüm olsa bile seçenekler boş kalmaz.
+SP.DEFAULTS = {
+  spEnabled = true,
+  spHerb = true, spOre = true, spChest = true, spLocker = true, spQuest = false,
+  spCorpse = true, spSkin = false, spFish = true, spOther = false,
+  spQuestItems = true, spOwnProf = true,
+  spStyle = "sparkle", spMarker = "icon", spSize = 1.0, spBright = 1.0,
+  spLabel = false, spSound = false, spHidePlate = true, spHideCombat = true,
+  spSafeCast = "units", spArc = 2, spRange = 30,
+}
+for k, v in pairs(SP.DEFAULTS) do
+  if F.DEFAULTS[k] == nil then F.DEFAULTS[k] = v end
+end
 
 -- Meslek gereken kategoriler (skill line ID ve adı)
 local PROFESSION = {
@@ -79,13 +95,15 @@ local LOCKER_IDS = { [179486] = true, [179487] = true, [179488] = true, [179490]
 
 -- Oyunun bu modülde değiştirdiği ayarlar
 local QUEST_CVAR = "outlineModeShowLootEffectWhenDisabled"
-local SOFT_CVARS = {
-  SoftTargetInteract = "3",          -- etkileşim hedefi her zaman açık
-  SoftTargetIconGameObject = "1",    -- nesneler seçilebilsin
-  SoftTargetInteractArc = "2",       -- her yönde
-  SoftTargetInteractRange = "30",    -- oyun yine de ~15 metrede keser
-  SoftTargetInteractOnlyInRange = "0",
-}
+local function softCVars()
+  return {
+    SoftTargetInteract = "3",          -- etkileşim hedefi her zaman açık
+    SoftTargetIconGameObject = "1",    -- nesneler seçilebilsin
+    SoftTargetInteractArc = tostring(tonumber(F.Get("spArc")) or 2),       -- 2 her yön, 1 önüm, 0 tam önüm
+    SoftTargetInteractRange = tostring(tonumber(F.Get("spRange")) or 30), -- oyun yine de ~15 metrede keser
+    SoftTargetInteractOnlyInRange = "0",
+  }
+end
 local GATE = "SoftTargetNameplateInteract" -- seçili nesnenin isim plakası (parıltı ona asılır)
 
 local function db() return F.db end
@@ -161,7 +179,7 @@ function SP.ApplyCVars()
   end
   -- Etkileşim hedefi
   if anySoft() then
-    for name, v in pairs(SOFT_CVARS) do remember(name) setCVar(name, v) end
+    for name, v in pairs(softCVars()) do remember(name) setCVar(name, v) end
     remember(GATE)
   end
 end
@@ -173,8 +191,9 @@ function SP.RestoreCVars(all)
   local s = F.db.spSaved
   local keepQuest = not all and SP.Enabled() and F.Get("spQuestItems")
   local keepSoft = not all and anySoft()
+  local soft = softCVars()
   for name, old in pairs(s) do
-    local ours = (name == QUEST_CVAR and "1") or SOFT_CVARS[name]
+    local ours = (name == QUEST_CVAR and "1") or soft[name]
     local keep = (name == QUEST_CVAR and keepQuest) or (name ~= QUEST_CVAR and keepSoft)
     if not keep then
       local cur = getCVar(name)
@@ -312,10 +331,18 @@ local function hasLoot(guid)
   return has == true and can ~= false
 end
 
+-- Seçili bir şey var mı? Dünya nesneleri (bitki, maden, sandık) için UnitExists her zaman
+-- "yok" der; bu yüzden UnitIsGameObject da sorulur.
+local function softExists(unit)
+  unit = unit or SOFT
+  return call(UnitExists, unit) == true or call(UnitIsGameObject, unit) == true
+end
+SP.Exists = softExists
+
 -- Kategori, "şu an kullanılamaz" ve canlı birim mi
 function SP.Classify(unit)
   unit = unit or SOFT
-  if not UnitExists(unit) then return nil end
+  if not softExists(unit) then return nil end
   local guid = readable(UnitGUID(unit))
   local name = readable(UnitName(unit))
   local cn = cursorName(unit)
@@ -348,18 +375,33 @@ F:On("NAME_PLATE_UNIT_REMOVED", function(t)
   if SP.current and SP.current.token == t then SP.current.plate = nil end
 end)
 
+-- Seçili nesnenin isim plakası. Önce doğrudan "softinteract" sorulur; olmazsa görünen plakalar
+-- taranır: aynı birim, aynı GUID ya da (plaka sadece seçili nesneye açıldığı için) bir dünya nesnesi.
+local directWorks = false
 local function plateOf(unit)
   if not (C_NamePlate and C_NamePlate.GetNamePlateForUnit) then return nil end
   local ok, p = pcall(C_NamePlate.GetNamePlateForUnit, unit)
-  if ok and p then return p, unit end
+  if ok and p then
+    if call(UnitIsGameObject, unit) == true then directWorks = true end
+    return p, unit
+  end
   local guid = readable(UnitGUID(unit))
-  if not guid then return nil end
+  local isObject = call(UnitIsGameObject, unit) == true
   for t in pairs(tokens) do
-    if readable(UnitGUID(t)) == guid then
+    local same = call(UnitIsUnit, t, unit) == true or (guid and readable(UnitGUID(t)) == guid)
+      or (isObject and not directWorks and call(UnitIsGameObject, t) == true)
+    if same then
       local ok2, p2 = pcall(C_NamePlate.GetNamePlateForUnit, t)
       if ok2 and p2 then return p2, t end
     end
   end
+end
+
+-- Menzilde mi (bilinmiyorsa true)
+local function inRange(unit)
+  if not UnitIsInInteractRange then return true end
+  local r = call(UnitIsInInteractRange, unit)
+  return r ~= false
 end
 
 -- Parıltı plakanın altındaki can çubuğunu ve adı gizler (cesetlerde boş çubuk kalmasın)
@@ -385,6 +427,8 @@ local STAR = "Interface\\Cooldown\\star4"
 local RING = "Interface\\Cooldown\\ping4"
 local GLINTS = 9
 local ARROW = "Interface\\AddOns\\Igigal_Sparkles\\Media\\Arrow" -- Igigal'in kendi oku (yukarı bakar, döndürülür)
+local CHEVRON = "Interface\\AddOns\\Igigal_Sparkles\\Media\\Chevron"
+local GLOW = "Interface\\AddOns\\Igigal_Sparkles\\Media\\Glow"
 local MASK = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
 
 -- Nesnenin tepesindeki işaretin simgesi
@@ -429,6 +473,10 @@ function SP.NewEffect(parent)
   e.beam:SetTexture("Interface\\Buttons\\WHITE8X8")
   e.beam:SetBlendMode("ADD")
   e.beam:SetPoint("BOTTOM", e, "CENTER", 0, -6)
+  e.glow = e:CreateTexture(nil, "BORDER")
+  e.glow:SetTexture(GLOW)
+  e.glow:SetBlendMode("ADD")
+  e.glow:SetPoint("CENTER")
   -- Tepedeki işaret: türün simgesi, renkli hale ve aşağıyı gösteren ok; hafifçe sallanır.
   local m = CreateFrame("Frame", nil, e)
   m:SetSize(32, 32)
@@ -447,6 +495,14 @@ function SP.NewEffect(parent)
   if m.arrow.SetRotation then m.arrow:SetRotation(math.pi) end
   m.arrow:SetPoint("TOP", m, "BOTTOM", 0, -1)
   pcall(m.back.SetMask, m.back, MASK)
+  -- "İkili ok": nesnenin tepesinde aşağıya akan iki V
+  m.chev = {}
+  for i = 1, 2 do
+    local c = m:CreateTexture(nil, "ARTWORK")
+    c:SetTexture(CHEVRON)
+    c:SetBlendMode("BLEND")
+    m.chev[i] = c
+  end
   e.marker = m
   e.label = e:CreateFontString(nil, "OVERLAY")
   e.label:SetFont(F.W and F.W.FONT or STANDARD_TEXT_FONT, 12, "OUTLINE")
@@ -481,6 +537,13 @@ function SP.NewEffect(parent)
     m.arrow:SetSize(26 * sz, 26 * sz)
     m.arrow:SetVertexColor(r, g, b)
     local withIcon = mk == "icon"
+    local pointer = mk == "pointer"
+    for i, c in ipairs(m.chev) do
+      c:SetShown(pointer)
+      c:SetSize(34 * sz, 34 * sz)
+      c:SetVertexColor(r, g, b)
+    end
+    m.arrow:SetShown(mk == "icon" or mk == "arrow")
     m.icon:SetShown(withIcon)
     m.back:SetShown(withIcon)
     m.ring:SetShown(withIcon)
@@ -517,6 +580,8 @@ function SP.NewEffect(parent)
     self.halo:SetVertexColor(r, g, b)
     self.pulse:SetShown(style == "pulse" or style == "combo")
     self.pulse:SetVertexColor(r, g, b)
+    self.glow:SetShown(style == "glow" or style == "combo")
+    self.glow:SetVertexColor(r, g, b)
     self.beam:SetShown(style == "beacon" or style == "combo")
     self.beam:SetSize(10 * s, 140 * s)
     if self.beam.SetGradient and CreateColor then
@@ -532,7 +597,7 @@ function SP.NewEffect(parent)
     local target = self.wanted and 1 or 0
     self.alpha = self.alpha + (target - self.alpha) * math.min(1, el * 6)
     if self.alpha < 0.02 and not self.wanted then self:Hide() return end
-    local bright = (tonumber(F.Get("spBright")) or 1) * (self.blocked and 0.55 or 1)
+    local bright = (tonumber(F.Get("spBright")) or 1) * (self.blocked and 0.55 or 1) * (self.far and 0.6 or 1)
     self:SetAlpha(math.min(1, self.alpha * bright))
     local s, t = self.size or 1, self.t
     if self.style == "sparkle" or self.style == "combo" then
@@ -556,11 +621,26 @@ function SP.NewEffect(parent)
     if self.style == "beacon" or self.style == "combo" then
       self.beam:SetAlpha(0.6 + 0.4 * math.sin(t * 2.4))
     end
+    if self.style == "glow" or self.style == "combo" then
+      local w = 0.5 + 0.5 * math.sin(t * 2.2)
+      self.glow:SetSize((70 + 16 * w) * s, (44 + 10 * w) * s)
+      self.glow:SetAlpha(0.55 + 0.35 * w)
+    end
     local m = self.marker
     if m:IsShown() then
       m:ClearAllPoints()
       m:SetPoint("BOTTOM", self, "CENTER", 0, (42 + 5 * math.sin(t * 3)) * s)
       if m.ring:IsShown() then m.ring:SetAlpha(0.45 + 0.3 * math.sin(t * 3)) end
+      if m.chev[1]:IsShown() then
+        -- iki V yukarıdan aşağıya akar, aşağıdaki daha parlak
+        local p = (t * 1.2) % 1
+        for i, c in ipairs(m.chev) do
+          local q = (p + (i - 1) * 0.5) % 1
+          c:ClearAllPoints()
+          c:SetPoint("CENTER", m, "BOTTOM", 0, (18 - 22 * q) * s)
+          c:SetAlpha(math.sin(math.pi * q))
+        end
+      end
     end
   end)
 
@@ -578,9 +658,31 @@ local lastGUID, lastSound = nil, 0
 SP.current = nil
 
 local function hideFx()
-  if fx then fx:Run(false) end
+  if fx then
+    fx:Run(false)
+    if not fx.wanted and fx:GetParent() ~= UIParent then
+      fx:Hide()
+      fx:ClearAllPoints()
+      fx:SetParent(UIParent)
+    end
+  end
   showPlates()
   SP.current = nil
+end
+
+-- Efekti isim plakasına bağla: plaka nesneyle birlikte hareket eder. Plakanın saydamlığı
+-- etkilemez (can çubuğu gizlense de parıltı görünür).
+local function attach(plate)
+  fx = fx or SP.NewEffect(UIParent)
+  fx:SetParent(plate)
+  if fx.SetIgnoreParentAlpha then fx:SetIgnoreParentAlpha(true) end
+  local ok, level = pcall(plate.GetFrameLevel, plate)
+  level = ok and readable(level)
+  if type(level) == "number" then fx:SetFrameLevel(level + 1) end
+  fx:ClearAllPoints()
+  fx:SetPoint("CENTER", plate, "CENTER", 0, -40 * (tonumber(F.Get("spSize")) or 1))
+  for _, g in ipairs(fx.glints) do g.placed = false end
+  fx.alpha = 0
 end
 
 -- Kendi kendine büyü (self-cast) koruması: etkileşim hedefi canlı bir birim seçince (oyuncu,
@@ -643,7 +745,8 @@ function SP.Update()
   if paused == "unit" and readyToResume() then resume() end
   if not anySoft() or paused then hideFx() return end
   if InCombatLockdown() and F.Get("spHideCombat") then hideFx() return end
-  if not UnitExists(SOFT) then hideFx() setGate(false) return end
+  if windowOpen() then return end -- NPC penceresi açıkken hiçbir şey yazılmaz
+  if not softExists(SOFT) then hideFx() setGate(false) return end
 
   local cat, blocked, name, living = SP.Classify(SOFT)
   if living then
@@ -659,16 +762,15 @@ function SP.Update()
   end
   setGate(true)
   local plate, token = plateOf(SOFT)
-  if not plate then hideFx() return end
-  fx = fx or SP.NewEffect(UIParent)
+  if not plate then hideFx() return end -- plaka az önce istendi; gelince (NAME_PLATE_UNIT_ADDED) çizilir
   local guid = readable(UnitGUID(SOFT))
-  if not SP.current or SP.current.plate ~= plate or SP.current.guid ~= guid then
+  if not SP.current or SP.current.plate ~= plate or SP.current.guid ~= guid or SP.retarget then
     showPlates()
-    fx:ClearAllPoints()
-    fx:SetPoint("CENTER", plate, "CENTER", 0, -40 * (tonumber(F.Get("spSize")) or 1))
-    for _, g in ipairs(fx.glints) do g.placed = false end
+    attach(plate)
+    SP.retarget = false
   end
   SP.current = { plate = plate, token = token, guid = guid, cat = cat, name = name }
+  fx.far = not inRange(SOFT)
   fx:Paint(cat, blocked, name)
   fx:Run(true)
   hidePlate(plate)
@@ -691,6 +793,17 @@ driver:SetScript("OnUpdate", function(_, el)
 end)
 
 -- Olaylar ----------------------------------------------------------------------------------------
+
+-- Seçili nesne değişince ve plaka gelince hemen çiz (beklemeden)
+local function updateNow()
+  local ok, err = pcall(SP.Update)
+  if not ok then F.LogError("Sparkles", err) end
+end
+F:On("PLAYER_SOFT_INTERACT_CHANGED", function() SP.retarget = true updateNow() end)
+F:On("NAME_PLATE_UNIT_ADDED", function() updateNow() end)
+F:On("NAME_PLATE_UNIT_REMOVED", function(t)
+  if fx and SP.current and SP.current.token == t then hideFx() end
+end)
 
 local graphics = { graphicsquality = true, raidgraphicsquality = true }
 graphics[QUEST_CVAR:lower()] = true
@@ -756,14 +869,20 @@ function SP.Diagnose()
     add(n, getCVar(n))
   end
   add("paused", paused or "-")
-  local exists = UnitExists(SOFT)
+  local exists = softExists(SOFT)
   add("softinteract", exists and (readable(UnitName(SOFT)) or "?") or "-")
+  add("unit / object", tostring(call(UnitExists, SOFT)) .. " / " .. tostring(call(UnitIsGameObject, SOFT)))
+  local n = 0
+  for _ in pairs(tokens) do n = n + 1 end
+  add("nameplates", n)
   if exists then
     local cat, blocked, _, living = SP.Classify(SOFT)
     add("cursor", cursorName(SOFT) or "?")
     add("category", (cat or "-") .. (blocked and " (unable)" or "") .. (living and " (living)" or ""))
-    add("profession ok", cat and hasProfession(cat))
+    add("wanted", cat and SP.On(cat) and hasProfession(cat))
+    add("in range", inRange(SOFT))
     add("plate", plateOf(SOFT) and "yes" or "no")
   end
+  add("drawing", SP.current and SP.current.cat or "-")
   return out
 end

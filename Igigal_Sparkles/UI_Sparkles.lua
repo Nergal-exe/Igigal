@@ -73,11 +73,16 @@ local function buildPreview(parent)
   local p = W.Panel("Frame", parent, nil, { 0.02, 0.03, 0.03, 1 }, C.edgeSoft)
   p:SetHeight(170)
   p:SetClipsChildren(true)
+  -- Tek parça, yumuşak geçişli zemin (üstten alta koyu -> hafif yeşil); keskin çizgi yok
   local ground = p:CreateTexture(nil, "BACKGROUND", nil, 1)
-  ground:SetPoint("BOTTOMLEFT", 1, 1)
+  ground:SetPoint("TOPLEFT", 1, -1)
   ground:SetPoint("BOTTOMRIGHT", -1, 1)
-  ground:SetHeight(60)
-  ground:SetColorTexture(0.08, 0.12, 0.06, 1)
+  ground:SetTexture("Interface\\Buttons\\WHITE8X8")
+  if ground.SetGradient and CreateColor then
+    ground:SetGradient("VERTICAL", CreateColor(0.06, 0.09, 0.05, 1), CreateColor(0.02, 0.03, 0.03, 1))
+  else
+    ground:SetColorTexture(0.03, 0.05, 0.04, 1)
+  end
   p.icon = p:CreateTexture(nil, "ARTWORK")
   p.icon:SetSize(44, 44)
   p.icon:SetPoint("CENTER", 0, -22)
@@ -175,7 +180,7 @@ local function build(c)
   for _, s in ipairs(SP.STYLES) do styles[#styles + 1] = { s.id, L[s.name] } end
   add(W.Cycle(child, L["Stil"], "spStyle", styles, L["Sol tık: sonraki, sağ tık: önceki."], 150))
   add(W.Cycle(child, L["Tepesinde işaret"], "spMarker", {
-    { "icon", L["Simge ve ok"] }, { "arrow", L["Sadece ok"] }, { "off", L["Yok"] },
+    { "icon", L["Simge ve ok"] }, { "pointer", L["İkili ok"] }, { "arrow", L["Sadece ok"] }, { "off", L["Yok"] },
   }, L["Parlayan nesnenin tepesinde türünün simgesi ve aşağıyı gösteren bir ok."], 150))
   add(W.Stepper(child, L["Boyut"], "spSize", 0.5, 2, 0.1, pct))
   add(W.Stepper(child, L["Parlaklık"], "spBright", 0.3, 1, 0.1, pct))
@@ -183,6 +188,13 @@ local function build(c)
   add(W.Check(child, L["Bitki / maden / sandık bulununca ses çal"], "spSound"))
   add(W.Check(child, L["Parıltının altındaki isim plakasını gizle"], "spHidePlate", L["Cesetlerde boş can çubuğu kalmaz."]))
   add(W.Check(child, L["Savaşta gizle"], "spHideCombat"), 12)
+
+  add(W.Header(child, L["Ne kadar uzağa baksın"]), 6)
+  add(W.Cycle(child, L["Yön"], "spArc", {
+    { 2, L["Her yön"] }, { 1, L["Önümdekiler"] }, { 0, L["Tam önüm"] },
+  }, L["Oyun hangi yöndeki nesneyi seçsin."], 150))
+  add(W.Stepper(child, L["Mesafe"], "spRange", 5, 30, 5, function(v) return L["%d metre"]:format(v) end,
+    L["Oyun bundan uzaktaki nesneyi seçmez; WoW Forever'da en çok yaklaşık 15 metre."]), 12)
 
   add(W.Header(child, L["Kendine büyü koruması"]), 6)
   add(W.Cycle(child, L["Etkileşim hedefini durdur"], "spSafeCast", {
