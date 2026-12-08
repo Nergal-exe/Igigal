@@ -3,7 +3,7 @@
 ## 3.3.5
 - Target finder: when you reach a spawn point and the mob is not there, the arrow moves on to the next nearest spawn point ("2/20"); after all of them it starts again.
 - Target finder: no made-up distance when it cannot be measured.
-- Need / Greed: the same player no longer appears twice when the name arrives in different forms (colour codes, realm suffix, letter case, accents, "You", or a WoW Forever surname such as "Nérgal" and "Nérgal Erra").
+- Need / Greed: the same player no longer appears twice when the name arrives in different forms (colour codes, realm suffix, letter case, accents, "You", or a WoW Forever surname such as "Aélis" and "Aélis Vane").
 
 ## 3.3.4
 - Target finder: nameplates are read through the `nameplateN` tokens from `NAME_PLATE_UNIT_ADDED` (the way WoW Forever allows), so a visible mob gives the arrow its live direction.

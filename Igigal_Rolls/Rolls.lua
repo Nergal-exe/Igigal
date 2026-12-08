@@ -196,7 +196,7 @@ end
 -- İsimler farklı kaynaklardan farklı biçimde gelebilir (renk kodu, sunucu eki, büyük/küçük harf,
 -- boşluk; sohbetteki "Sen" yerine gerçek isim). Karşılaştırma bu farkları yok sayar ki aynı kişi
 -- listede iki kez görünmesin.
--- Aksanlı harfler (é, ö, ñ...) sade harfe: "Nérgal" ile "Nergal" aynı kişi.
+-- Aksanlı harfler (é, ö, ñ...) sade harfe: "Aélis" ile "Aelis" aynı kişi.
 local FOLD = {
   ["à"] = "a", ["á"] = "a", ["â"] = "a", ["ã"] = "a", ["ä"] = "a", ["å"] = "a", ["æ"] = "ae", ["ç"] = "c",
   ["è"] = "e", ["é"] = "e", ["ê"] = "e", ["ë"] = "e", ["ì"] = "i", ["í"] = "i", ["î"] = "i", ["ï"] = "i", ["ı"] = "i",
@@ -211,7 +211,7 @@ local function fold(s)
 end
 
 -- Tam isim anahtarı ve ilk kelime anahtarı. WoW Forever bazı yerlerde karakterin soyadını da
--- verir ("Nérgal Erra"), bazı yerlerde sadece adını ("Nérgal"); ikisi aynı kişidir.
+-- verir ("Aélis Vane"), bazı yerlerde sadece adını ("Aélis"); ikisi aynı kişidir.
 local function nameKeys(name)
   local plain = F.PlainName(name) or name
   if type(plain) ~= "string" then return nil end
