@@ -18,7 +18,7 @@ Each module is its own addon folder and can be turned on or off in the AddOn lis
 | `Igigal_Crafting` | Profession profit: cost vs. auction price, multi-yield recipes, shopping plan |
 | `Igigal_Finder` | Target finder: type a few letters, mark the mob (one click), direction arrow, minimap path |
 | `Igigal_Inventory` | Bags, bank, mail and alts: where each reagent is, in the profession window and tooltips |
-| `Igigal_KeySpell` | An on-screen keyboard showing every binding; drag, move and swap bindings, with layers, a numpad and 17 keyboard layouts |
+| `Igigal_KeySpell` | An on-screen keyboard showing every binding; drag, move and swap bindings, with layers, a numpad, 3-12 mouse buttons, 17 keyboard layouts and a key profile per character |
 
 ## Features
 
@@ -76,7 +76,14 @@ See every key binding at a glance and change it with the mouse.
 - **Keyboard layouts:** Türkçe Q (default), Türkçe F, English US/UK, Deutsch, Schweiz, Français, Belgique, Español, Italiano, Português, Svenska/Suomi, Dansk, Norsk, Čeština, Dvorak, Colemak. **Calibrate** teaches a key the layout gets wrong: click it on screen, then press it on your keyboard.
 - Pressing a real key makes its on-screen key flash, so you see which is which.
 - Recognises the buttons of Bartender4, ElvUI and other LibActionButton bars, stance bars and pet bars.
-- **Quick Keybind** opens the game's own quick keybind mode. `/igitus numpad` hides the numpad, `/igitus kontrol` lists the numpad bindings in chat.
+- **Profiles per character:** every character on every realm keeps its own key layout (a Paladin, a Warlock and a Shaman each get their own). The **Profiles** panel lists all your characters with class icons; **Load** copies another character's layout onto this one. Turn off "Keys for this character only" to share one layout across all characters.
+- **Snapshots and undo:** save named backups of your keys (up to 8 per character); loading a profile or importing makes an automatic backup first; **Undo** reverts the last change.
+- **Export / import** as plain `KEY=ACTION` text to share a layout or move it between accounts.
+- **Search** by spell or key name (`shift-f`), **Free only** dims bound keys so the free ones stand out, and a bound/free counter. **Ask before replacing** confirms before a drop overwrites a bound key.
+- **Mouse buttons:** set how many buttons your mouse has (3-12) and Mouse 3 to Mouse 12 appear as keys.
+- **Themes:** Gold, Arcane, Fel, Frost, Blood, Glass.
+- **Quick Keybind** opens the game's own quick keybind mode.
+- **Commands** (`/iks`, `/igitus` or `/igikeys`): no argument opens / closes the window; `numpad` shows / hides the numpad; `kontrol` lists numpad bindings in chat; `sıfırla` resets window position, scale, theme and calibration (not your keys); `profil`, `kaydet [name]`, `yükle <name-realm>`, `geri`, `dışa`, `içe`, `düzen [layout]`, `fare <3-12>`, `ölçek <0.6-1.5>`, `tema [name]`, `boşlar`, `ara <text>`, `ham`, `yardım`.
 - Saved in the game's own key bindings, exactly like the game's Key Bindings window. In combat the window darkens ("In combat - paused") and nothing can be changed.
 - Rank warning: WoW binds a spell by name, so a key uses the highest rank you have; for a fixed rank, bind an action bar button instead.
 
@@ -134,7 +141,7 @@ Igigal, oyun oynarken sorduğun soruları cevaplar: *Balıkçılık saatte ne ka
 - **Need / Greed:** her eşyada kim ne attı, zar sayıları, kazanan; zindan başına kayıt ve canlı zar penceresi.
 - **Meslek kârı:** bütün mesleklerin tarifleri; maliyet, AH birim fiyatı, net kâr ve %; AH'de gördüğün fiyatla aynı fiyat; tek tıkla AH fiyatlarını yenileme; üret mi al mı; malzeme araması; üretim planı ve alışveriş listesi.
 - **Hedef bulucu:** ilk birkaç harfle arama; tek tıkla hedef al ve işaretle (ölüyü almaz); sesli ve yazılı uyarı; izleme listesi; yön oku, uzaklık, koordinat ve mini haritada noktalı yol; görünmeyen mob için Questie'deki en yakın doğma noktası. Savaşta durur, düşman oyuncu aramaz, savaş alanı ve arenada kapalıdır.
-- **Tuş atama (KeySpell):** gerçek klavyene benzeyen bir klavyede her tuşun ne yaptığı ikon ve adla görünür; sürükle-bırakla ata, tıklayarak taşı veya yer değiştir, sağ tıkla kaldır; Shift / Ctrl / Alt katmanları, numpad, 17 klavye düzeni (varsayılan Türkçe Q) ve kalibrasyon.
+- **Tuş atama (KeySpell):** gerçek klavyene benzeyen bir klavyede her tuşun ne yaptığı ikon ve adla görünür; sürükle-bırakla ata, tıklayarak taşı veya yer değiştir, sağ tıkla kaldır; Shift / Ctrl / Alt katmanları, numpad, 17 klavye düzeni (varsayılan Türkçe Q) ve kalibrasyon; her karakter (her sunucuda) için ayrı tuş profili, yedekler, geri al, dışa / içe aktarma, arama, 3-12 fare tuşu; `/iks yardım`.
 - **Envanter:** bütün karakterlerinin çanta, banka, posta ve hesap bankası; meslek penceresinin yanında "Malzemeler nerede?" paneli (bankadan al, alt karakterden getir, eksik); eşya ipucunda kimde kaç tane.
 
 Sadece okur; hiçbir şeyi otomatik yapmaz. Ayrıntılı Türkçe açıklama: [Igigal/README.md](Igigal/README.md).

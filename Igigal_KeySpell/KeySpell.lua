@@ -18,6 +18,10 @@ function K.DB()
   local d = F.db.keyspell
   d.calib = d.calib or {}
   if d.numpad == nil then d.numpad = true end
+  if d.mouse == nil then d.mouse = 5 end           -- fare tuşu sayısı (3..12)
+  if d.confirm == nil then d.confirm = true end    -- dolu tuşu değiştirmeden önce sor
+  d.theme = d.theme or "gold"
+  d.scale = d.scale or 1
   if not d.layout then
     local loc = readable(call(GetLocale)) or "enUS"
     d.layout = ({ deDE = "de", frFR = "fr", esES = "es", esMX = "es", itIT = "it", ptBR = "pt", enUS = "us", enGB = "uk" })[loc] or "trq"
@@ -201,16 +205,21 @@ function K.FromCursor()
   return nil
 end
 
+-- Kaydet: karaktere özel ya da hesap geneli (Profiles.lua'daki ayar)
 local function save()
-  local set = readable(call(GetCurrentBindingSet))
-  if type(set) == "number" and type(SaveBindings) == "function" then pcall(SaveBindings, set) end
+  if K.SaveSet then K.SaveSet() else
+    local set = readable(call(GetCurrentBindingSet))
+    if type(set) == "number" and type(SaveBindings) == "function" then pcall(SaveBindings, set) end
+  end
   F:Fire("FAL_KEYS_UPDATED")
 end
+local function remember() if K.RememberForUndo then K.RememberForUndo() end end
 
 -- Tuşa ata (imleçten veya Atanmamış panelinden gelen şey).
 function K.Bind(key, what)
   if K.Locked() then return false, L["savaşta tuş atanamaz"] end
   if not key or not what then return false end
+  remember()
   local ok
   if what.kind == "SPELL" then ok = call(SetBindingSpell, key, what.value)
   elseif what.kind == "ITEM" then ok = call(SetBindingItem, key, what.value)
@@ -227,6 +236,7 @@ end
 
 function K.Clear(key)
   if K.Locked() then return false, L["savaşta tuş atanamaz"] end
+  remember()
   call(SetBinding, key)
   save()
   return true
@@ -237,6 +247,7 @@ function K.Move(from, to)
   if K.Locked() then return false, L["savaşta tuş atanamaz"] end
   local action = K.Action(from)
   if not action then return false end
+  remember()
   call(SetBinding, from)
   local ok = call(SetBinding, to, action)
   save()
@@ -247,6 +258,7 @@ end
 function K.Swap(a, b)
   if K.Locked() then return false, L["savaşta tuş atanamaz"] end
   local actA, actB = K.Action(a), K.Action(b)
+  remember()
   call(SetBinding, a)
   call(SetBinding, b)
   if actB then call(SetBinding, a, actB) end

@@ -11,4 +11,5 @@
 
 KeySpell.lua
 Layouts.lua
+Profiles.lua
 UI_KeySpell.lua

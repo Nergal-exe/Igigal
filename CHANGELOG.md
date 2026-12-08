@@ -2,6 +2,9 @@
 
 ## Unreleased
 - New module **Igigal_KeySpell** (`/igitus`): an on-screen keyboard with a numpad and mouse buttons that shows every key binding by icon and name. Drag spells, items, macros and mounts onto keys; click to move or swap; right-click to clear; Shift / Ctrl / Alt layers; an Unbound panel; 17 keyboard layouts with calibration; real key presses flash on screen; Bartender4 / ElvUI, stance and pet bars recognised.
+- KeySpell profiles: each character on each realm keeps its own key layout; load another character's layout, named snapshots (8 per character), automatic backup before loading or importing, undo, and text export / import.
+- KeySpell window: themes, search by spell or key, "Free only" view, bound/free counter, ask before replacing a bound key, 3-12 mouse buttons.
+- KeySpell commands: `/iks` toggles the window; `numpad`, `kontrol`, `sıfırla`, `profil`, `kaydet`, `yükle`, `geri`, `dışa`, `içe`, `düzen`, `fare`, `ölçek`, `tema`, `boşlar`, `ara`, `ham`, `yardım`.
 
 ## 3.3.5
 - Target finder: when you reach a spawn point and the mob is not there, the arrow moves on to the next nearest spawn point ("2/20"); after all of them it starts again.
