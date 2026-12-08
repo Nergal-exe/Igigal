@@ -218,6 +218,16 @@ local function build(c)
     y = y + 34
   end
   end
+  if F.Sparkles then
+  add(W.Header(child, L["Parıltı"]), 6)
+  add(W.Check(child, L["Parıltıları aç"], "spEnabled"))
+  for _, cat in ipairs(F.Sparkles.CATEGORIES) do add(W.Check(child, L[cat.name], cat.key), 2) end
+  add(W.Check(child, L["Görev eşyaları (oyunun kendi parıltısı)"], "spQuestItems"))
+  local spOpen = W.Button(child, L["Stil, renk ve önizleme"], 240, 22, function() F.UI:Show("sparkles") end)
+  spOpen:SetPoint("TOPLEFT", child, "TOPLEFT", 0, -y)
+  y = y + 34
+
+  end
   add(W.Header(child, L["Komutlar"]), 6)
   local cmds = W.Text(child, "/fal  ·  /fal balik  ·  /fal zar  ·  /fal meslek  ·  /fal hedef  ·  /fal ayar\n"
     .. "/bul " .. L["isim"] .. "  ·  /tar " .. L["isim"] .. "  ·  /cpa  ·  /fal test  ·  /fal bitir  ·  /fal rapor  ·  /fal hata", 11, C.dim)

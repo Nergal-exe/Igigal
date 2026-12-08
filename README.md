@@ -18,6 +18,7 @@ Each module is its own addon folder and can be turned on or off in the AddOn lis
 | `Igigal_Crafting` | Profession profit: cost vs. auction price, multi-yield recipes, shopping plan |
 | `Igigal_Finder` | Target finder: type a few letters, mark the mob (one click), direction arrow, minimap path |
 | `Igigal_Inventory` | Bags, bank, mail and alts: where each reagent is, in the profession window and tooltips |
+| `Igigal_Sparkles` | Sparkles on nearby herbs, ore, chests, quest objects, fishing pools and corpses with loot; each type on or off |
 | `Igigal_KeySpell` | An on-screen keyboard showing every binding; drag, move and swap bindings, with layers, a numpad, 3-12 mouse buttons, 17 keyboard layouts and a key profile per character |
 
 ## Features
@@ -65,6 +66,17 @@ Stop logging in to every alt to find your reagents.
 - Item tooltips show who has how many: "You: Bags 1 · Bank 2 / Alt: Bags 1".
 - The crafting **Plan** counts reagents from all your characters.
 
+### Sparkles
+A glow on the gatherable object nearest to you, so herbs and ore are easy to spot.
+- Switch each type on or off: herbs and flowers, ore veins, chests and treasure, rogue footlockers, quest objects, corpses with loot left, skinnable corpses, fishing pools and other objects.
+- **Quest items** keep the game's own loot sparkle on. A graphics preset turns it off; Igigal turns it back on.
+- Five styles (glints, halo, pulse, beacon, all in one), a colour per type, size and brightness, and a live preview in the **Sparkles** tab.
+- A grey sparkle means you can't use it right now (skill too low or too far). Herbs, ore and skinning can be limited to characters that have the profession.
+- Optional: the object's name, a sound when a herb, ore or chest is found, hide in combat.
+- **Self-cast protection:** while the game's interact target has picked a player or NPC, spells cast without a target could land on it, so Igigal pauses the interact target in combat and next to living units, and turns it back on after you walk a few yards. Vendors and bankers are left alone.
+- How it works: the game's interact key system picks one nearby object (within about 15 yards); Igigal reads its type from the cursor icon and name and draws the sparkle where its nameplate is. The game settings it changes are put back when you log out or switch the module off.
+- `/parla` opens the tab; `/parla aç`, `kapat`, `bitki`, `maden`, `sandık`, `görev`, `balık`, `ceset`, `stil`, `test`, `geri`, `yardım`.
+
 ### Key binding (KeySpell)
 See every key binding at a glance and change it with the mouse.
 - `/igitus` (or the **Keys** tab) opens a keyboard that looks like your real one, with a numpad and the mouse buttons. Every key shows the icon and name of the spell, macro or item bound to it.
@@ -108,13 +120,17 @@ Rendered in the WoW UI Simulator with sample data.
 
 ![Roll tracker](docs/rolls.png)
 
+**Sparkles:** choose what sparkles, with a live preview.
+
+![Sparkles](docs/sparkles.png)
+
 **Key binding:** every key shows what it does; drag spells onto keys.
 
 ![Key binding](docs/keys.png)
 
 ## Install
 
-Install it from CurseForge, or copy the six `Igigal*` folders into `World of Warcraft\_forever_\Interface\AddOns\`.
+Install it from CurseForge, or copy all the `Igigal*` folders into `World of Warcraft\_forever_\Interface\AddOns\`.
 
 Optional:
 - an auction addon (Auctioneer, Auctionator, TSM or AuctionMaster) for auction prices; without one, vendor prices are used,
@@ -127,6 +143,7 @@ Optional:
 | `/igi` | Open the main window (also `/igigal`) |
 | `/bul <name>` | Search for a mob, NPC or player; `/bul` alone stops; `/bul test` shows diagnostics |
 | `/igienv` | Recount your bags |
+| `/parla` | Sparkles tab; `/parla bitki`, `/parla maden`, `/parla yardım` |
 | `/igitus` | Open the key binding keyboard (also `/igikeys`); `/igitus numpad`, `/igitus kontrol` |
 
 ## Safe to use
@@ -142,6 +159,7 @@ Igigal, oyun oynarken sorduğun soruları cevaplar: *Balıkçılık saatte ne ka
 - **Meslek kârı:** bütün mesleklerin tarifleri; maliyet, AH birim fiyatı, net kâr ve %; AH'de gördüğün fiyatla aynı fiyat; tek tıkla AH fiyatlarını yenileme; üret mi al mı; malzeme araması; üretim planı ve alışveriş listesi.
 - **Hedef bulucu:** ilk birkaç harfle arama; tek tıkla hedef al ve işaretle (ölüyü almaz); sesli ve yazılı uyarı; izleme listesi; yön oku, uzaklık, koordinat ve mini haritada noktalı yol; görünmeyen mob için Questie'deki en yakın doğma noktası. Savaşta durur, düşman oyuncu aramaz, savaş alanı ve arenada kapalıdır.
 - **Tuş atama (KeySpell):** gerçek klavyene benzeyen bir klavyede her tuşun ne yaptığı ikon ve adla görünür; sürükle-bırakla ata, tıklayarak taşı veya yer değiştir, sağ tıkla kaldır; Shift / Ctrl / Alt katmanları, numpad, 17 klavye düzeni (varsayılan Türkçe Q) ve kalibrasyon; her karakter (her sunucuda) için ayrı tuş profili, yedekler, geri al, dışa / içe aktarma, arama, 3-12 fare tuşu; `/iks yardım`.
+- **Parıltı:** yakındaki bitki ve çiçek, maden, sandık, kilitli sandık, görev nesnesi, balık sürüsü ve ganimeti kalan cesetlerin üstünde parıltı; her tür ayrı açılıp kapanır; görev eşyalarında oyunun kendi parıltısı açık kalır; 5 stil, türe göre renk, önizleme; kendine büyü koruması; `/parla yardım`.
 - **Envanter:** bütün karakterlerinin çanta, banka, posta ve hesap bankası; meslek penceresinin yanında "Malzemeler nerede?" paneli (bankadan al, alt karakterden getir, eksik); eşya ipucunda kimde kaç tane.
 
 Sadece okur; hiçbir şeyi otomatik yapmaz. Ayrıntılı Türkçe açıklama: [Igigal/README.md](Igigal/README.md).

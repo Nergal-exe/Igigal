@@ -299,6 +299,15 @@ F.DEFAULTS = {
   invAlts = true,            -- alt karakterleri de say
   invMail = true,            -- posta kutusunu da say
   invForget = "",            -- ayarlar: kaydı silinecek karakter
+  -- Parıltı modülü
+  spEnabled = true,          -- hepsi
+  spHerb = true, spOre = true, spChest = true, spLocker = true, spQuest = false,
+  spCorpse = true, spSkin = false, spFish = true, spOther = false,
+  spQuestItems = true,       -- görev eşyaları: oyunun kendi loot parıltısı
+  spOwnProf = true,          -- bitki / maden / yüzme sadece o meslek varsa
+  spStyle = "sparkle", spSize = 1.0, spBright = 1.0,
+  spLabel = false, spSound = false, spHidePlate = true, spHideCombat = true,
+  spSafeCast = "units",      -- units | combat | off
 }
 
 F.CHAR_DEFAULTS = {
@@ -404,6 +413,7 @@ F.MODULES = {
   { addon = "Igigal_Finder", key = "Finder", title = "Hedef bulucu" },
   { addon = "Igigal_Inventory", key = "Inventory", title = "Envanter (çanta / banka / alt karakter)" },
   { addon = "Igigal_KeySpell", key = "KeySpell", title = "Tuş atama (klavye)" },
+  { addon = "Igigal_Sparkles", key = "Sparkles", title = "Parıltı (bitki / maden / sandık / görev)" },
 }
 
 local function addonApi(name)
