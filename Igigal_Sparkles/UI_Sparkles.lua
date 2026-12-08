@@ -66,13 +66,7 @@ local function swatch(parent, cat)
 end
 
 -- Önizleme: seçili stil ve kategori, ekranda nasıl görüneceği
-local PREVIEW_ICONS = {
-  herb = "Interface\\Icons\\INV_Misc_Herb_07", ore = "Interface\\Icons\\INV_Ore_Copper_01",
-  chest = "Interface\\Icons\\INV_Box_02", locker = "Interface\\Icons\\INV_Misc_Bag_10",
-  quest = "Interface\\Icons\\INV_Misc_Note_01", corpse = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01",
-  skin = "Interface\\Icons\\INV_Misc_Pelt_Wolf_01", fish = "Interface\\Icons\\INV_Misc_Fish_02",
-  other = "Interface\\Icons\\INV_Misc_QuestionMark",
-}
+local PREVIEW_ICONS = SP.ICONS
 local previewCat = "herb"
 
 local function buildPreview(parent)
@@ -180,6 +174,9 @@ local function build(c)
   local styles = {}
   for _, s in ipairs(SP.STYLES) do styles[#styles + 1] = { s.id, L[s.name] } end
   add(W.Cycle(child, L["Stil"], "spStyle", styles, L["Sol tık: sonraki, sağ tık: önceki."], 150))
+  add(W.Cycle(child, L["Tepesinde işaret"], "spMarker", {
+    { "icon", L["Simge ve ok"] }, { "arrow", L["Sadece ok"] }, { "off", L["Yok"] },
+  }, L["Parlayan nesnenin tepesinde türünün simgesi ve aşağıyı gösteren bir ok."], 150))
   add(W.Stepper(child, L["Boyut"], "spSize", 0.5, 2, 0.1, pct))
   add(W.Stepper(child, L["Parlaklık"], "spBright", 0.3, 1, 0.1, pct))
   add(W.Check(child, L["Nesnenin adını yaz"], "spLabel"))

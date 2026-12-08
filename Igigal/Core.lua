@@ -306,6 +306,7 @@ F.DEFAULTS = {
   spQuestItems = true,       -- görev eşyaları: oyunun kendi loot parıltısı
   spOwnProf = true,          -- bitki / maden / yüzme sadece o meslek varsa
   spStyle = "sparkle", spSize = 1.0, spBright = 1.0,
+  spMarker = "icon",         -- tepedeki işaret: icon | arrow | off
   spLabel = false, spSound = false, spHidePlate = true, spHideCombat = true,
   spSafeCast = "units",      -- units | combat | off
 }

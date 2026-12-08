@@ -47,6 +47,7 @@ SP.STYLES = {
   { id = "pulse", name = "Nabız" },
   { id = "beacon", name = "Işık sütunu" },
   { id = "combo", name = "Hepsi bir arada" },
+  { id = "none", name = "Yok (sadece işaret)" },
 }
 
 -- Meslek gereken kategoriler (skill line ID ve adı)
@@ -383,6 +384,17 @@ end
 local STAR = "Interface\\Cooldown\\star4"
 local RING = "Interface\\Cooldown\\ping4"
 local GLINTS = 9
+local ARROW = "Interface\\AddOns\\Igigal_Sparkles\\Media\\Arrow" -- Igigal'in kendi oku (yukarı bakar, döndürülür)
+local MASK = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
+
+-- Nesnenin tepesindeki işaretin simgesi
+SP.ICONS = {
+  herb = "Interface\\Icons\\INV_Misc_Herb_07", ore = "Interface\\Icons\\INV_Ore_Copper_01",
+  chest = "Interface\\Icons\\INV_Box_02", locker = "Interface\\Icons\\INV_Misc_Bag_10",
+  quest = "Interface\\GossipFrame\\AvailableQuestIcon", corpse = "Interface\\Icons\\INV_Misc_Bag_07",
+  skin = "Interface\\Icons\\INV_Misc_Pelt_Wolf_01", fish = "Interface\\Icons\\INV_Misc_Fish_02",
+  other = "Interface\\Icons\\INV_Misc_QuestionMark",
+}
 
 function SP.Color(cat)
   local c = SP.BY_ID[cat]
@@ -417,6 +429,25 @@ function SP.NewEffect(parent)
   e.beam:SetTexture("Interface\\Buttons\\WHITE8X8")
   e.beam:SetBlendMode("ADD")
   e.beam:SetPoint("BOTTOM", e, "CENTER", 0, -6)
+  -- Tepedeki işaret: türün simgesi, renkli hale ve aşağıyı gösteren ok; hafifçe sallanır.
+  local m = CreateFrame("Frame", nil, e)
+  m:SetSize(32, 32)
+  m:SetFrameLevel(e:GetFrameLevel() + 2)
+  m.ring = m:CreateTexture(nil, "BACKGROUND")
+  m.ring:SetTexture(RING)
+  m.ring:SetBlendMode("ADD")
+  m.ring:SetPoint("CENTER")
+  m.back = m:CreateTexture(nil, "BORDER")
+  m.back:SetPoint("CENTER")
+  m.back:SetColorTexture(0, 0, 0, 0.75)
+  m.icon = m:CreateTexture(nil, "ARTWORK")
+  m.icon:SetPoint("CENTER")
+  m.arrow = m:CreateTexture(nil, "ARTWORK")
+  m.arrow:SetTexture(ARROW)
+  if m.arrow.SetRotation then m.arrow:SetRotation(math.pi) end
+  m.arrow:SetPoint("TOP", m, "BOTTOM", 0, -1)
+  pcall(m.back.SetMask, m.back, MASK)
+  e.marker = m
   e.label = e:CreateFontString(nil, "OVERLAY")
   e.label:SetFont(F.W and F.W.FONT or STANDARD_TEXT_FONT, 12, "OUTLINE")
   e.label:SetPoint("BOTTOM", e, "TOP", 0, 2)
@@ -438,6 +469,39 @@ function SP.NewEffect(parent)
     self.r, self.g, self.b = r, g, b
     self.label:SetText(F.Get("spLabel") and name or "")
     self.label:SetTextColor(r, g, b)
+    -- İşaret
+    local mk = F.Get("spMarker") or "icon"
+    local m = self.marker
+    local sz = (tonumber(F.Get("spSize")) or 1)
+    m:SetShown(mk ~= "off")
+    m:SetSize(30 * sz, 30 * sz)
+    m.ring:SetSize(58 * sz, 58 * sz)
+    m.ring:SetVertexColor(r, g, b)
+    m.back:SetSize(30 * sz, 30 * sz)
+    m.arrow:SetSize(26 * sz, 26 * sz)
+    m.arrow:SetVertexColor(r, g, b)
+    local withIcon = mk == "icon"
+    m.icon:SetShown(withIcon)
+    m.back:SetShown(withIcon)
+    m.ring:SetShown(withIcon)
+    if withIcon then
+      local tex = SP.ICONS[cat] or SP.ICONS.other
+      m.icon:SetTexture(tex)
+      m.icon:SetSize(26 * sz, 26 * sz)
+      if tex:find("Icons", 1, true) then
+        m.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+        pcall(m.icon.SetMask, m.icon, MASK)
+      else
+        m.icon:SetTexCoord(0, 1, 0, 1)
+      end
+      m.icon:SetDesaturated(blocked and true or false)
+    end
+    self.label:ClearAllPoints()
+    if mk ~= "off" then
+      self.label:SetPoint("BOTTOM", m, "TOP", 0, withIcon and 6 or -6)
+    else
+      self.label:SetPoint("BOTTOM", self, "TOP", 0, 2)
+    end
     local style = F.Get("spStyle") or "sparkle"
     self.style = style
     local s = (tonumber(F.Get("spSize")) or 1)
@@ -491,6 +555,12 @@ function SP.NewEffect(parent)
     end
     if self.style == "beacon" or self.style == "combo" then
       self.beam:SetAlpha(0.6 + 0.4 * math.sin(t * 2.4))
+    end
+    local m = self.marker
+    if m:IsShown() then
+      m:ClearAllPoints()
+      m:SetPoint("BOTTOM", self, "CENTER", 0, (42 + 5 * math.sin(t * 3)) * s)
+      if m.ring:IsShown() then m.ring:SetAlpha(0.45 + 0.3 * math.sin(t * 3)) end
     end
   end)
 
@@ -648,7 +718,7 @@ end)
 
 F:On("FAL_SETTING", function(key)
   if type(key) ~= "string" or not key:match("^sp") then return end
-  if key == "spColors" or key == "spStyle" or key == "spSize" or key == "spLabel" or key == "spBright" then
+  if key == "spColors" or key == "spStyle" or key == "spMarker" or key == "spSize" or key == "spLabel" or key == "spBright" then
     if fx then for _, g in ipairs(fx.glints) do g.placed = false end end
     return
   end
