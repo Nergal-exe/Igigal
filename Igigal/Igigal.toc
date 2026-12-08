@@ -6,7 +6,7 @@
 ## Notes-ruRU: Доход от рыбалки, учёт бросков Нужно/Не откажусь, анализ прибыли профессий и поиск цели. Только чтение. /fal
 ## Notes-zhCN: 钓鱼收益、需求/贪婪掷骰记录、专业利润分析和目标查找。只读取，不做任何自动操作。/fal
 ## Author: Sarware
-## Version: 3.3.4
+## Version: 3.3.5
 ## IconTexture: Interface\Icons\Spell_Holy_MindVision
 ## SavedVariables: IgigalDB, FishAndLootDB
 ## SavedVariablesPerCharacter: IgigalCharDB, FishAndLootCharDB

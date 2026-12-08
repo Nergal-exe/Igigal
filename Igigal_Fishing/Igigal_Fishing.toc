@@ -2,7 +2,7 @@
 ## Title: |cffffcc33Igigal|r Balikcilik
 ## Notes: Fishing profit tracker: gold per hour, AH value, chests, session history.
 ## Author: Sarware
-## Version: 3.3.4
+## Version: 3.3.5
 ## IconTexture: Interface\Icons\Trade_Fishing
 ## Dependencies: Igigal
 ## Group: Igigal

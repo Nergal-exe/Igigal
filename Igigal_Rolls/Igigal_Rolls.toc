@@ -2,7 +2,7 @@
 ## Title: |cffffcc33Igigal|r Zarlar (Need / Greed)
 ## Notes: Need / Greed roll tracker: who picked what, rolls, winner, dungeon history.
 ## Author: Sarware
-## Version: 3.3.4
+## Version: 3.3.5
 ## IconTexture: Interface\Buttons\UI-GroupLoot-Dice-Up
 ## Dependencies: Igigal
 ## Group: Igigal

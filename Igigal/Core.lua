@@ -14,7 +14,7 @@
 Igigal = Igigal or {}
 local F = Igigal
 
-F.VERSION = "3.3.4"
+F.VERSION = "3.3.5"
 F.PREFIX = "|cffffcc33Igigal|r"
 F.PREFIX_ASCII = "|cffffcc33Igigal|r"
 
