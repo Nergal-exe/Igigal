@@ -2,7 +2,7 @@
 ## Title: |cffffcc33Igigal|r Envanter
 ## Notes: Counts bags, bank and mail of every character (account-wide). Shows where each reagent is in the profession window and in item tooltips. Read-only.
 ## Author: Sarware
-## Version: 3.3.5
+## Version: 3.4.0
 ## IconTexture: Interface\Icons\INV_Misc_Bag_08
 ## Dependencies: Igigal
 ## Group: Igigal

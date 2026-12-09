@@ -108,11 +108,31 @@ See every key binding at a glance and change it with the mouse.
 
 ## Screenshots
 
-Rendered in the WoW UI Simulator with sample data.
+In-game screenshots from WoW Forever; fishing and rolls were rendered in the WoW UI Simulator with sample data.
+
+**Sparkles in the game:** a herb with the double-arrow marker, and the "all in one" style with a light beam and ring.
+
+![Sparkles in the game](docs/sparkles-ingame.png)
+
+**Sparkles:** choose what sparkles, with a colour per type and a live preview.
+
+![Sparkles](docs/sparkles.png)
+
+**Key binding:** every key shows what it does; drag spells onto keys. Each character keeps its own layout.
+
+![Key binding](docs/keys.png)
 
 **Profession profit:** cost, unit sale price and net profit for every recipe.
 
 ![Profession profit](docs/crafting.png)
+
+**Target finder:** type the first letters of a name; a mark, an arrow and a sound when it is found.
+
+![Target finder](docs/finder.png)
+
+**Settings:** language, and every module can be switched on or off.
+
+![Settings](docs/settings.png)
 
 **Fishing:** catches, hit rate, gold per hour and the value of everything you fished up.
 
@@ -121,14 +141,6 @@ Rendered in the WoW UI Simulator with sample data.
 **Need / Greed:** who rolled what on each item, and who won.
 
 ![Roll tracker](docs/rolls.png)
-
-**Sparkles:** choose what sparkles, with a live preview.
-
-![Sparkles](docs/sparkles.png)
-
-**Key binding:** every key shows what it does; drag spells onto keys.
-
-![Key binding](docs/keys.png)
 
 ## Install
 

@@ -2,7 +2,7 @@
 ## Title: |cffffcc33Igigal|r Sparkles
 ## Notes: Sparkles on nearby herbs, ore veins, chests, quest objects, fishing pools and corpses with loot. Keeps the game's own quest item sparkle on. Each type can be switched on or off. Never clicks or gathers anything.
 ## Author: Sarware
-## Version: 3.3.5
+## Version: 3.4.0
 ## IconTexture: Interface\Icons\INV_Misc_Herb_07
 ## Dependencies: Igigal
 ## Group: Igigal

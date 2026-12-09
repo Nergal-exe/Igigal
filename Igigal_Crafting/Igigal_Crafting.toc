@@ -2,7 +2,7 @@
 ## Title: |cffffcc33Igigal|r Meslekler
 ## Notes: Profession profit analyzer: cost, sale, net profit, reverse search, crafting plan.
 ## Author: Sarware
-## Version: 3.3.5
+## Version: 3.4.0
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 ## Dependencies: Igigal
 ## Group: Igigal

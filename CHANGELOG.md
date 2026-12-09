@@ -1,6 +1,6 @@
 # Igigal
 
-## Unreleased
+## 3.4.0
 - New module **Igigal_Sparkles** (`/parla`): sparkles on the nearest herb, ore vein, chest, footlocker, quest object, fishing pool or corpse with loot; each type can be switched on or off. Keeps the game's own quest item sparkle on after graphics changes. A marker above the object (type icon and an arrow pointing down). Five styles or marker only, a colour per type, size, brightness, a live preview, optional name and sound, grey when unusable, profession check, and self-cast protection. Changed game settings go back on logout.
 - Sparkles: herbs, ore and chests are found on WoW Forever (world objects were missed); the sparkle is attached to the object's nameplate and follows it. New: double-arrow marker, glow style, direction and distance options. Option buttons no longer start empty.
 - New module **Igigal_KeySpell** (`/igitus`): an on-screen keyboard with a numpad and mouse buttons that shows every key binding by icon and name. Drag spells, items, macros and mounts onto keys; click to move or swap; right-click to clear; Shift / Ctrl / Alt layers; an Unbound panel; 17 keyboard layouts with calibration; real key presses flash on screen; Bartender4 / ElvUI, stance and pet bars recognised.
