@@ -228,6 +228,14 @@ local function build(c)
   y = y + 34
 
   end
+  if F.MarkPing then
+  add(W.Header(child, L["İşaret ve ping tekerleği"]), 6)
+  add(W.Check(child, L["Tekerleği aç"], "mpEnabled"))
+  local mpOpen = W.Button(child, L["Tetik, sıra ve önizleme"], 240, 22, function() F.UI:Show("markping") end)
+  mpOpen:SetPoint("TOPLEFT", child, "TOPLEFT", 0, -y)
+  y = y + 34
+
+  end
   add(W.Header(child, L["Komutlar"]), 6)
   local cmds = W.Text(child, "/fal  ·  /fal balik  ·  /fal zar  ·  /fal meslek  ·  /fal hedef  ·  /fal ayar\n"
     .. "/bul " .. L["isim"] .. "  ·  /tar " .. L["isim"] .. "  ·  /cpa  ·  /fal test  ·  /fal bitir  ·  /fal rapor  ·  /fal hata", 11, C.dim)

@@ -1,5 +1,11 @@
 # Igigal
 
+## 3.5.0
+- New module **Igigal_MarkPing** (`/isaret`): a wheel at the cursor for raid markers, ground markers and pings. Click the Igigal logo in the middle to switch between marking (gold logo) and pinging (blue logo).
+- Mark & Ping: opens with Alt + left-click (Ctrl, Shift or key binding only are options) on a mob, player, nameplate or empty ground, also in combat. The game's four pings (Attack, Warning, On my way, Assist) on the target or an exact spot on the ground. Key bindings for the target wheel, the unit under the cursor, the ground wheel and "next free marker". Icon order, size and closing time can be changed.
+- Mark & Ping: set the open/close key in the Mark/Ping tab (one key: target wheel, or ground wheel without a target). "Always on" keeps the wheel on screen, follows your target, also in combat; drag it by the logo to move it, lock or reset its place (`/isaret sabit`).
+- New Igigal logo in the addon list, on the minimap button and in the window. The window is wider and the tabs fit their text.
+
 ## 3.4.0
 - New module **Igigal_Sparkles** (`/parla`): sparkles on the nearest herb, ore vein, chest, footlocker, quest object, fishing pool or corpse with loot; each type can be switched on or off. Keeps the game's own quest item sparkle on after graphics changes. A marker above the object (type icon and an arrow pointing down). Five styles or marker only, a colour per type, size, brightness, a live preview, optional name and sound, grey when unusable, profession check, and self-cast protection. Changed game settings go back on logout.
 - Sparkles: herbs, ore and chests are found on WoW Forever (world objects were missed); the sparkle is attached to the object's nameplate and follows it. New: double-arrow marker, glow style, direction and distance options. Option buttons no longer start empty.

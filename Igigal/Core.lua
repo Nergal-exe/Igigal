@@ -14,7 +14,7 @@
 Igigal = Igigal or {}
 local F = Igigal
 
-F.VERSION = "3.4.0"
+F.VERSION = "3.5.0"
 F.PREFIX = "|cffffcc33Igigal|r"
 F.PREFIX_ASCII = "|cffffcc33Igigal|r"
 
@@ -415,6 +415,7 @@ F.MODULES = {
   { addon = "Igigal_Inventory", key = "Inventory", title = "Envanter (çanta / banka / alt karakter)" },
   { addon = "Igigal_KeySpell", key = "KeySpell", title = "Tuş atama (klavye)" },
   { addon = "Igigal_Sparkles", key = "Sparkles", title = "Parıltı (bitki / maden / sandık / görev)" },
+  { addon = "Igigal_MarkPing", key = "MarkPing", title = "İşaret ve ping tekerleği" },
 }
 
 local function addonApi(name)

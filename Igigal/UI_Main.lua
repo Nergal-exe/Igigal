@@ -6,12 +6,12 @@ local L = F.L
 local UI = { tabs = {}, order = {} }
 F.UI = UI
 
-UI.WIDTH, UI.HEIGHT = 540, 600
+UI.WIDTH, UI.HEIGHT = 620, 600
 UI.CONTENT_W = UI.WIDTH - 18 -- sekme içeriğinin genişliği
 
 -- Modüller sekmelerini buraya ekler: build(content) bir kez, refresh(content) her yenilemede.
 -- title: çeviri anahtarı (gösterirken çevrilir).
-local TAB_ORDER = { fish = 10, history = 20, rolls = 30, craft = 40, finder = 50, sparkles = 55, keys = 60, settings = 90 }
+local TAB_ORDER = { fish = 10, history = 20, rolls = 30, craft = 40, finder = 50, sparkles = 55, markping = 57, keys = 60, settings = 90 }
 function UI:AddTab(key, title, build, refresh)
   self.tabs[key] = { key = key, title = title, build = build, refresh = refresh }
   self.order[#self.order + 1] = key
@@ -41,16 +41,12 @@ local function create()
   W.Movable(f, "main", head)
 
   local logo = head:CreateTexture(nil, "ARTWORK")
-  logo:SetSize(38, 38)
-  logo:SetPoint("LEFT", 10, 0)
+  logo:SetSize(50, 50)
+  logo:SetPoint("LEFT", 6, 0)
   logo:SetTexture(W.ICON.logo)
-  logo:SetTexCoord(0.07, 0.93, 0.07, 0.93)
-  local logoEdge = W.Panel("Frame", head, nil, { 0, 0, 0, 0 }, C.edge)
-  logoEdge:SetPoint("TOPLEFT", logo, -1, 1)
-  logoEdge:SetPoint("BOTTOMRIGHT", logo, 1, -1)
 
   local title = W.Text(head, "|cffffcc33Igigal|r", 22)
-  title:SetPoint("TOPLEFT", logo, "TOPRIGHT", 10, -1)
+  title:SetPoint("TOPLEFT", logo, "TOPRIGHT", 8, -7)
   f.sub = W.Text(head, "", 11, C.dim)
   f.sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -3)
   f.sub:SetPoint("RIGHT", head, "RIGHT", -40, 0)
@@ -65,12 +61,22 @@ local function create()
   tabBar:SetPoint("TOPRIGHT", head, "BOTTOMRIGHT", -8, -8)
   tabBar:SetHeight(24)
   local n = #UI.order
-  local tw = (UI.WIDTH - 18 - (n - 1) * 4) / n
-  for i, key in ipairs(UI.order) do
-    local tab = UI.tabs[key]
-    local b = W.Button(tabBar, L[tab.title], tw, 24, function() UI:Select(key) end)
-    b:SetPoint("LEFT", (i - 1) * (tw + 4), 0)
+  -- Sekme genişliği yazıya göre: uzun adlar (Fish History, Professions) taşmaz.
+  local room, total, x = UI.WIDTH - 18 - (n - 1) * 4, 0, 0
+  for _, key in ipairs(UI.order) do
+    local b = W.Button(tabBar, L[UI.tabs[key].title], 10, 24, function() UI:Select(key) end)
+    b.textW = b.label:GetStringWidth() or 40
+    total = total + b.textW
     f.tabButtons[key] = b
+  end
+  local pad = (room - total) / n
+  for _, key in ipairs(UI.order) do
+    local tab, b = UI.tabs[key], f.tabButtons[key]
+    local tw = pad >= 4 and (b.textW + pad) or (b.textW * room / total)
+    if pad < 4 then b.label:SetFontObject(W.Font(10)) end
+    b:SetWidth(tw)
+    b:SetPoint("LEFT", x, 0)
+    x = x + tw + 4
     local content = CreateFrame("Frame", nil, f)
     content:SetPoint("TOPLEFT", tabBar, "BOTTOMLEFT", 0, -8)
     content:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -9, 9)

@@ -18,6 +18,7 @@ Each module is its own addon folder and can be turned on or off in the AddOn lis
 | `Igigal_Crafting` | Profession profit: cost vs. auction price, multi-yield recipes, shopping plan |
 | `Igigal_Finder` | Target finder: type a few letters, mark the mob (one click), direction arrow, minimap path |
 | `Igigal_Inventory` | Bags, bank, mail and alts: where each reagent is, in the profession window and tooltips |
+| `Igigal_MarkPing` | A wheel at the cursor for raid markers, ground markers and pings; the logo in the middle switches between marking and pinging |
 | `Igigal_Sparkles` | Sparkles on nearby herbs, ore, chests, quest objects, fishing pools and corpses with loot; each type on or off |
 | `Igigal_KeySpell` | An on-screen keyboard showing every binding; drag, move and swap bindings, with layers, a numpad, 3-12 mouse buttons, 17 keyboard layouts and a key profile per character |
 
@@ -66,6 +67,16 @@ Stop logging in to every alt to find your reagents.
 - Item tooltips show who has how many: "You: Bags 1 · Bank 2 / Alt: Bags 1".
 - The crafting **Plan** counts reagents from all your characters.
 
+### Mark and ping wheel
+- **Alt + left-click** a mob, player or nameplate for the target wheel, or empty ground for the ground wheel. Ctrl, Shift or key bindings only are options. Works in combat.
+- **Click the Igigal logo in the middle** to switch between marking (gold) and the game's Ping System (blue).
+- Marks: the 8 raid markers on your target (click the same icon again to remove it), or the 8 ground markers (needs a group).
+- Pings: Attack, Warning, On my way and Assist, on your target or on the exact spot you click on the ground.
+- Key bindings (Game Menu > Key Bindings > AddOns): target wheel, unit under the cursor, ground wheel, next free marker.
+- **Open/close key:** pick it in the Mark/Ping tab; with a target it opens the target wheel, without one the ground wheel.
+- **Always on:** keep the wheel on screen, drag it by the logo to any place and lock it. It follows your target, also in combat; right-click the logo to switch target / ground.
+- Every mark and ping needs your click and uses the game's secure buttons. In a raid only the leader and assistants can mark.
+
 ### Sparkles
 A glow on the gatherable object nearest to you, so herbs and ore are easy to spot.
 - Switch each type on or off: herbs and flowers, ore veins, chests and treasure, rogue footlockers, quest objects, corpses with loot left, skinnable corpses, fishing pools and other objects.
@@ -108,7 +119,15 @@ See every key binding at a glance and change it with the mouse.
 
 ## Screenshots
 
-In-game screenshots from WoW Forever; fishing and rolls were rendered in the WoW UI Simulator with sample data.
+In-game screenshots from WoW Forever; fishing, rolls and the mark and ping wheel were rendered in the WoW UI Simulator with sample data.
+
+**Mark and ping wheel:** click the logo in the middle to switch between marking (gold) and pinging (blue).
+
+![Mark and ping wheel](docs/markping-wheel.png)
+
+**Mark and ping settings:** icon order, always-on wheel, open/close key and trigger.
+
+![Mark and ping settings](docs/markping.png)
 
 **Sparkles in the game:** a herb with the double-arrow marker, and the "all in one" style with a light beam and ring.
 
@@ -157,6 +176,7 @@ Optional:
 | `/igi` | Open the main window (also `/igigal`) |
 | `/bul <name>` | Search for a mob, NPC or player; `/bul` alone stops; `/bul test` shows diagnostics |
 | `/igienv` | Recount your bags |
+| `/isaret` | Mark and ping wheel for your target; `/isaret zemin` (ground), `/isaret sabit` (always on), `/isaret ayar` (settings), `/isaret yardım` |
 | `/parla` | Sparkles tab; `/parla bitki`, `/parla maden`, `/parla yardım` |
 | `/igitus` | Open the key binding keyboard (also `/igikeys`); `/igitus numpad`, `/igitus kontrol` |
 
@@ -187,5 +207,7 @@ Sadece okur; hiçbir şeyi otomatik yapmaz. Ayrıntılı Türkçe açıklama: [I
 Copyright (C) 2026 Sarware
 
 Igigal is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE).
+
+Parts of `Igigal_MarkPing` are adapted from EasyMarks Forever and EasyMarks Forever Configurable (MIT License, copyright (c) 2026 Hammerdance and the fork authors); the notice is in `Igigal_MarkPing/THIRD-PARTY.txt`.
 
 The bundled Carlito font keeps its own SIL Open Font License (`Igigal/Fonts/Carlito-OFL-LICENSE.txt`).

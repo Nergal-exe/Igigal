@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: |cffffcc33Igigal|r Mark & Ping
+## Notes: A wheel at the cursor for raid markers, ground markers and pings. Click the Igigal logo in the middle to switch between marking and pinging. Works in combat. Every mark and ping needs your click.
+## Author: Sarware
+## Version: 3.5.0
+## IconTexture: Interface\AddOns\Igigal_MarkPing\Media\CenterPing
+## Dependencies: Igigal
+## Group: Igigal
+## Category: Igigal
+## X-Curse-Project-ID: 1835905
+
+MarkPing.lua
+UI_MarkPing.lua

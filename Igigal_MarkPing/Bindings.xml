@@ -1,0 +1,7 @@
+<Bindings>
+	<Binding name="CLICK IgigalMarkKey:LeftButton" category="ADDONS" />
+	<Binding name="CLICK IgigalMarkToggle:LeftButton" category="ADDONS" />
+	<Binding name="CLICK IgigalMarkMouseover:LeftButton" category="ADDONS" />
+	<Binding name="CLICK IgigalMarkGroundToggle:LeftButton" category="ADDONS" />
+	<Binding name="CLICK IgigalMarkNext:LeftButton" category="ADDONS" />
+</Bindings>
