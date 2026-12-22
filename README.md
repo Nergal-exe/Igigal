@@ -208,6 +208,4 @@ Copyright (C) 2026 Sarware
 
 Igigal is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE).
 
-Parts of `Igigal_MarkPing` are adapted from EasyMarks Forever and EasyMarks Forever Configurable (MIT License, copyright (c) 2026 Hammerdance and the fork authors); the notice is in `Igigal_MarkPing/THIRD-PARTY.txt`.
-
 The bundled Carlito font keeps its own SIL Open Font License (`Igigal/Fonts/Carlito-OFL-LICENSE.txt`).
